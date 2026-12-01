@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<script>window.CX_BUILD = "ce0f72a30a5d";</script>
+<script>window.CX_BUILD = "c068e7b5229a";</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>웨이브넷 요금계산기</title>
@@ -2751,15 +2751,15 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
   var FORM_PICK = (function(){
     function main(v){ return (v[1] || '').split(' / ')[0]; }
     function etc(v){ return (v[6] || '').split('\n'); }
-    /* ★사은품 명 : 유심 신규 → 「유선현금00+동판현금00」 · KT 쿠폰 → 뒤에 「+선납권70,000」 (적어 둔 숫자 · 직접 쓴 내용은 그대로)
+    /* ★사은품 명 : 유심 신규 → 「유선현금00+동판현금00」 · KT 쿠폰 → 뒤에 「+선납권84,000」 (적어 둔 숫자 · 직접 쓴 내용은 그대로)
        00 자리 : 계산기 ⑧ [유선] 사은품 → 유선현금 · [유심(무선)] 사은품 → 동판현금 (비워 두면 양식에 적어 둔 숫자 · 없으면 00) */
     function giftName(cur, usim, cp){
-      var t = cur.replace(/\+?선납권70,000원?$/, ''), m = /^유선현금([^+]*)(?:\+동판현금([^+]*))?$/.exec(t);
-      if (t && !m) return t + (cp ? '+선납권70,000' : '');
+      var t = cur.replace(/\+?선납권(?:70|84),000원?$/, ''), m = /^유선현금([^+]*)(?:\+동판현금([^+]*))?$/.exec(t);
+      if (t && !m) return t + (cp ? '+선납권84,000' : '');
       var w = S.gift || (m ? m[1] : '00'), d = giftU() || (m && m[2] != null ? m[2] : '00'), out = [];
-      if (usim || w !== '00') out.push('유선현금' + w);                    /* 유심 없이 쿠폰만 → 「선납권70,000」만 */
+      if (usim || w !== '00') out.push('유선현금' + w);                    /* 유심 없이 쿠폰만 → 「선납권84,000」만 */
       if (usim) out.push('동판현금' + d);
-      if (cp) out.push('선납권70,000');
+      if (cp) out.push('선납권84,000');
       return out.join('+');
     }
     function usimNew(){ var c = compute(S); if (!c.ok) c = compute(S, 'none'); return c.lines.some(function(l){ return l.isNew; }); }   /* 계산기에 유심 신규 회선 */
@@ -2780,7 +2780,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
         try { window.sessionStorage.setItem(K, man ? auto : pre); } catch (e) {}
         if (x) x.dataset.nfbAttr = pre;
         return pre + (pre && /^OSS(?:\/|$)/.test(cur) ? '/' : '') + cur; }],   /* OSS가 맨 앞에 있었으면 「동판/OSS」처럼 사이에 / */
-      ['★쿠폰금액', function(){ var x = formField(wiredForm(), '★쿠폰금액'), cur = x ? x.value : ''; return couponOn(S, row(S)) ? '70,000' : (cur === '70,000' ? '' : cur); }],
+      ['★쿠폰금액', function(){ var x = formField(wiredForm(), '★쿠폰금액'), cur = x ? x.value : ''; return couponOn(S, row(S)) ? '84,000' : (cur === '70,000' || cur === '84,000' ? '' : cur); }],
       ['★사은품 명', function(){ var x = formField(wiredForm(), '★사은품 명'), cur = x ? x.value.trim() : ''; return giftName(cur, usimNew(), couponOn(S, row(S))); }],
       ['□가입통신사', function(v){ return v[0]; }],
       ['□인터넷상품명', function(v){ var pl = extra(v).filter(function(x){ return /^프리미엄안심/.test(x); })[0];   /* LG 인터넷 요금제 · WiFi 7 (7D) : 「인터넷 500M 프리미엄안심보상 (WiFi 7)」 · WiFi 미포함(X)이면 WiFi 글자 자체를 안 붙임 (자동등록이 「WiFi」만 보고 포함으로 읽음) */
@@ -2820,9 +2820,9 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
     var w7 = wifi7On(S), ap = (S.carrier === 'lg' ? 'O' : (r.wifi != null ? (wifiOn(S, r) ? 'O' : 'X') : '')) + (w7 ? ' (' + w7.name + ')' : '');      /* AP(WI-FI) 신청여부 O / X · LG는 WiFi 기본제공 · WiFi 7 (7D) 면 「O (WiFi 7D)」 */
     var before = compute(S, 'none').wired, bName = c.bLabel ? c.bLabel.replace(/^(KT|SK|LG) /, '') : '';
     var fee = c.bLabel && before !== c.wired ? '결합 전 ' + won(before) + ' → 결합 후 ' + won(c.wired) + ' (' + bName + ')' : won(c.wired);
-    if (couponOn(S, r)){                                                                 /* 요금할인 쿠폰 : 원래 요금 → 결합 후 → 할인적용(9개월) */
+    if (couponOn(S, r)){                                                                 /* 요금할인 쿠폰 : 원래 요금 → 결합 후 → 할인적용(12개월) */
       var S0 = Object.assign({}, S, { coupon: false }), orig = compute(S0, 'none').wired, c0 = c.bLabel ? compute(S0) : null;
-      fee = won(orig) + (c0 && c0.ok && c0.wired !== orig ? ' → 결합 후 ' + won(c0.wired) + ' (' + bName + ')' : '') + ' → 할인적용(9개월) ' + won(c.wired);
+      fee = won(orig) + (c0 && c0.ok && c0.wired !== orig ? ' → 결합 후 ' + won(c0.wired) + ' (' + bName + ')' : '') + ' → 할인적용(12개월) ' + won(c.wired);
     }
     var inst = c.install ? won(c.install.fee) + (c.install.other == null ? '' : c.install.other === c.install.fee ? ' (주말·야간 동일)' : ' (주말·야간 ' + won(c.install.other) + ')') : '';
     /* 기타내용 : 결합 · 휴대폰 회선 · 패밀리 정보 */
