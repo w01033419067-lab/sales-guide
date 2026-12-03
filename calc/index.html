@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<script>window.CX_BUILD = "c068e7b5229a";</script>
+<script>window.CX_BUILD = "083fe57f59db";</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>웨이브넷 요금계산기</title>
@@ -1707,7 +1707,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
   function ttgBaseSpeed(s){ return isTtgProduct(s) ? (s.ttgBase === '100M' ? '100M' : '500M') : null; }
   function ttgBaseInfo(s){ return isTtgProduct(s) && s.ttgSum > 0 ? { n: s.ttgN > 0 ? s.ttgN : 1, sum: s.ttgSum } : null; }   /* 따.가.결 베이스회선 휴대폰 (총액) */
   function phoneGroup(s, T){ var sp = ttgBaseSpeed(s); return sp ? T.groups.filter(function(x){ return x.speeds.indexOf(sp) >= 0; })[0] : null; }
-  var FAMILY_NOTE = { kt: '패밀리 : 총액 결합 중복 가능 (휴대폰 할인만 · 인터넷 결합할인 없음) / 정액 결합 불가 / 패밀리 개통 후 1개월 이내 등록', sk: '패밀리 : 1:1 결합 (T는 T끼리 · B는 B끼리) / 요즘가족 결합과 중복 불가',
+  var FAMILY_NOTE = { kt: '패밀리 : 총액 결합 중복 가능 (휴대폰 할인만 · 인터넷 결합할인 없음) / 정액 결합 불가 / 패밀리 개통 후 1개월 이내 등록 / 패밀리결합 요청 시 가족관계증명서 제출 필수 (미첨부 시 이미징 반려)', sk: '패밀리 : 1:1 결합 (T는 T끼리 · B는 B끼리) / 요즘가족 결합과 중복 불가',
     skt: '패밀리 : 1:1 결합 (T는 T끼리) / 요즘가족 결합과 중복 불가 · 패밀리 결합 신청은 접수 시 진행',
     skb: '패밀리 : 1:1 결합 (B는 B끼리) / 요즘가족 결합과 중복 불가 · SKB 패밀리 결합은 고객이 고객센터에 직접 신청' };
   /* 결합 신청 범위 — 우리는 T 대리점 : SKT 는 가족 회선까지, SKB 는 대표자 1회선만 */
@@ -2836,7 +2836,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
       etc.push('휴대폰 ' + c.n + '회선 : ' + c.lines.map(function(l){ return l.no + ') ' + (l.isNew ? l.name : '기존 휴대폰 ' + won(l.list)) + (/청소년/.test(l.tag) ? '(청소년)' : '') + (l.wf ? ' · 복지 ' + WF_SHORT[l.wf] : ''); }).join(' ')
         + (nNew && S.carrier !== 'soho' ? ' · 유심 신규 ' + nNew + '회선' : '') + (nSel ? ' · 선택약정 ' + nSel + '회선' : ''));
     } else if (c.bLabel) etc.push(c.bKey === 'skmvno' ? '알뜰한 결합 : 알뜰폰 6개사(' + MVNO_SKB.join(' · ') + ') 휴대폰 결합 조건 — 인터넷·TV 할인만' : '휴대폰 회선 미입력 — 인터넷·TV 결합 할인만 반영 (' + PHONE_NAME[S.carrier] + ' 휴대폰 결합 조건)');
-    if (fam) etc.push(FAMILY_NOTE[S.carrier]);
+    if (fam) etc.push('패밀리 결합 정보 (모회선) : 고객명 / 생년월일 / 관계 / 연락처 / 설치주소(ㅇㅇ동까지)');
     if (centerJoin(c)) etc.push(S.carrier === 'lg' ? 'LG : 기존 휴대폰 결합은 개통 완료 후 고객센터 신청' : JOIN_RULE[S.carrier]);
     else if (S.carrier === 'skb' && (c.n >= 2 || fam)) etc.push('SKB : 대표자 휴대폰 1회선만 접수 시 진행 · 추가 가족 회선' + (fam ? '·패밀리 결합' : '') + '은 고객센터 직접 신청');
     return [FORM_CARRIER[S.carrier], prod, ap, fee, inst, S.gift ? S.gift + '만원' : '', etc.join('\n')];
