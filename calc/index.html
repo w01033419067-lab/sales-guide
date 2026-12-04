@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<script>window.CX_BUILD = "7d4c6bf2ad20";</script>
+<script>window.CX_BUILD = "5d615e825a25";</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>웨이브넷 요금계산기</title>
@@ -3521,6 +3521,11 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
   #p7 > .section-body > :not(.ch-help){grid-column:2}
   #p7 .ch-help{grid-column:1;grid-row:1 / span 20;position:sticky;top:var(--ch-top,16px)}
   .cx-main:has(#p7.active){max-width:min(1400px,calc(100vw - 64px))}   /* 청약직원용 계산기 : 상담 도우미 칸만큼만 넓혀 계산기 폭은 예전과 같게 */
+}
+/* 청약직원용 계산기 1760px 이상 : 왼쪽 고정 칸(접수 양식 · 가용조회 272px) + 상담 도우미 + 계산기를 겹치지 않게 함께 가운데로 (전체 272 + 24 + 1400 = 1696px) */
+@media (min-width:1760px) and (hover:hover) and (pointer:fine){
+  body:has(.cxf-wrap) .cx-main:has(#p7.active){max-width:1400px;margin-left:calc(50% - 552px);margin-right:auto}
+  body:has(#p7.active) .cxf-wrap{left:calc(50% - 848px)}
 }
 /* 좁은 화면 · 휴대폰 : 계산기 위 한 줄 · 안내 창은 그 아래 */
 @media not all and (min-width:1500px) and (hover:hover) and (pointer:fine){
