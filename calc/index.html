@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<script>window.CX_BUILD = "5d615e825a25";</script>
+<script>window.CX_BUILD = "e8b7bec64a00";</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>웨이브넷 요금계산기</title>
@@ -2751,13 +2751,13 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
   var FORM_PICK = (function(){
     function main(v){ return (v[1] || '').split(' / ')[0]; }
     function etc(v){ return (v[6] || '').split('\n'); }
-    /* ★사은품 명 : 유심 신규 → 「유선현금00+동판현금00」 · KT 쿠폰 → 뒤에 「+선납권84,000」 (적어 둔 숫자 · 직접 쓴 내용은 그대로)
+    /* ★사은품 명 : 유심 신규 → 「유선현금00+동판현금00」 · 유선만 → 비움 · KT 쿠폰 → 뒤에 「+선납권84,000」 (유선만 + 쿠폰 → 「선납권84,000」만) (직접 쓴 내용은 그대로)
        00 자리 : 계산기 ⑧ [유선] 사은품 → 유선현금 · [유심(무선)] 사은품 → 동판현금 (비워 두면 양식에 적어 둔 숫자 · 없으면 00) */
     function giftName(cur, usim, cp){
       var t = cur.replace(/\+?선납권(?:70|84),000원?$/, ''), m = /^유선현금([^+]*)(?:\+동판현금([^+]*))?$/.exec(t);
       if (t && !m) return t + (cp ? '+선납권84,000' : '');
       var w = S.gift || (m ? m[1] : '00'), d = giftU() || (m && m[2] != null ? m[2] : '00'), out = [];
-      if (usim || w !== '00') out.push('유선현금' + w);                    /* 유심 없이 쿠폰만 → 「선납권84,000」만 */
+      if (usim) out.push('유선현금' + w);                                  /* 유선만이면 유선현금 안 적음 (12.08~) · 유선만 + 쿠폰 → 「선납권84,000」만 */
       if (usim) out.push('동판현금' + d);
       if (cp) out.push('선납권84,000');
       return out.join('+');
