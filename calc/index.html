@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<script>window.CX_BUILD = "e8b7bec64a00";</script>
+<script>window.CX_BUILD = "6df7e6f2481c";</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>웨이브넷 요금계산기</title>
@@ -1278,7 +1278,197 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
 <div class="cx-main"><div class="cxf-wrap"><aside class="cxf-side" aria-label="접수 양식 전체"><div class="cxf-h">📋 접수 양식</div><button type="button" class="cxf-open" data-g="partner"><span class="ic">🤝</span><span>접수 양식 전체 <small>(협력점)</small></span></button><button type="button" class="cxf-open" data-g="team"><span class="ic">🏢</span><span>접수 양식 전체 <small>(자점)</small></span></button><p class="cxf-tip">양식을 골라 「복사」 → 카톡 등으로 그대로 보내 주세요 (빈 양식)</p></aside><aside class="cxf-side cxf-avail" aria-label="통신사 가용조회"><div class="cxf-h">🔎 통신사 가용조회</div><a class="cxf-link" href="https://help.kt.com/serviceinfo/SearchHomePhone.do" target="_blank" rel="noopener noreferrer"><span>KT / SKYLIFE</span><span class="go">새 창 ↗</span></a><a class="cxf-link" href="https://www.bworld.co.kr/myb/product/join/address/svcAveSearch.do" target="_blank" rel="noopener noreferrer"><span>SK</span><span class="go">새 창 ↗</span></a><a class="cxf-link" href="https://www.lguplus.com/support/online/coverage-check" target="_blank" rel="noopener noreferrer"><span>LG</span><span class="go">새 창 ↗</span></a><a class="cxf-link" href="https://www.lghellovision.net/customer/area/joinAreaList.do" target="_blank" rel="noopener noreferrer"><span>LG헬로비전</span><span class="go">새 창 ↗</span></a><p class="cxf-tip">누르면 통신사 가용조회 페이지가 새 창으로 열려요</p></aside></div><div class="section page active" id="p7"><div class="section-header"><span class="num">7</span><h2>요금계산기</h2></div><div class="section-body">
 
 <div class="calc-err" hidden></div>
-<div class="calc-toolbar"><span class="calc-tip">통신사 → 속도 → TV 순서로 고르고, 휴대폰을 추가하면 결합 할인까지 계산돼요 · KT NEW모든G는 요금할인 쿠폰 적용 가능</span><button class="calc-reset" type="button"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>새 상담 시작</button></div>
+<style id="wgUx1209">/* 12.09 읽기 쉬운 계산기 — 색은 3가지 : 남색(기본) · 주황(지금 할 차례) · 빨강(할인) */
+#p7 .cx-intro { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 14px; padding: 12px 16px; background: #F3F7FC; border-radius: 12px; font-size: 13.5px; line-height: 1.6; color: #2A3A52; }
+#p7 .cx-intro b { color: #14213D; }
+#p7 .cx-intro-t { flex: 1 1 380px; min-width: 0; }
+#p7 .cx-intro-t span { color: #4A5A70; }
+#p7 .cx-intro-b { display: flex; gap: 8px; flex-wrap: wrap; }
+#p7 .cx-tour-go { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 13.5px; font-weight: 800; color: #fff; background: #E8590C; border: 0; border-radius: 999px; padding: 7px 15px 7px 8px; cursor: pointer; box-shadow: 0 2px 8px rgba(232,89,12,.28); white-space: nowrap; }
+#p7 .cx-tour-go:hover { background: #D0480A; }
+#p7 .cx-tour-go svg { width: 20px; height: 20px; color: rgba(255,255,255,.28); }
+#p7 .cx-intro .calc-manual { margin-top: 0; border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+
+/* 단계 표시줄 */
+#p7 .calc-toolbar { align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+#p7 .cx-steps { list-style: none; margin: 0; padding: 4px 2px; display: flex; align-items: center; gap: 4px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+#p7 .cx-steps::-webkit-scrollbar { display: none; }
+#p7 .cx-steps li { display: flex; align-items: center; flex: none; margin: 0; padding: 0; }
+#p7 .cx-steps li + li::before { content: ''; width: 12px; height: 2px; margin-right: 4px; background: #D3DCE7; border-radius: 2px; }
+#p7 .cx-step { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 13px; font-weight: 700; color: #5B6B80; background: #fff; border: 1.5px solid #DCE3EC; border-radius: 999px; padding: 4px 12px 4px 4px; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+#p7 .cx-step .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #E9EEF4; color: #55657A; font-size: 12px; font-weight: 800; }
+#p7 .cx-step small { font-size: 11px; font-weight: 700; color: #8C98A8; margin-left: 3px; }
+#p7 .cx-step.done { color: #1E4C8F; border-color: #C3D5EA; background: #F3F7FC; }
+#p7 .cx-step.done .n { background: #1E4C8F; color: #fff; }
+#p7 .cx-step.now { color: #fff; background: #E8590C; border-color: #E8590C; box-shadow: 0 0 0 4px rgba(240,140,0,.2); }
+#p7 .cx-step.now .n { background: #fff; color: #E8590C; }
+#p7 .cx-step.now small { color: #FFE3C8; }
+#p7 .cx-step.ready { color: #C2410C; border-color: #F5B47A; border-style: dashed; }
+#p7 .cx-step.lock { opacity: .5; }
+#p7 .cx-step.na { opacity: .4; }
+#p7 .cx-step.na .t { text-decoration: line-through; }
+
+/* 차례로 열리는 칸 */
+#p7 .calc-form .cf-block { transition: opacity .25s, box-shadow .25s, border-color .25s; }
+#p7 .calc-form .cf-block.ux-now { border-color: #F08C00 !important; box-shadow: 0 0 0 3px rgba(240,140,0,.9), 0 8px 22px rgba(240,140,0,.18) !important; }
+#p7 .cf-block.ux-now > .cf-h::after { content: '선택해 주세요'; margin-left: auto; font-size: 12px; font-weight: 800; color: #fff; background: #E8590C; border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+#p7 .ux-now [data-f="carrier"] .chip, #p7 .ux-now [data-f="speed"] .chip, #p7 .ux-now [data-f="tv"] .chip { animation: uxGlow 1.9s ease-out infinite; }
+@keyframes uxGlow { 0% { box-shadow: 0 0 0 0 rgba(240,140,0,.5); } 70% { box-shadow: 0 0 0 7px rgba(240,140,0,0); } 100% { box-shadow: 0 0 0 0 rgba(240,140,0,0); } }
+#p7[data-ux="0"] [data-b="product"] { display: none !important; }
+#p7 .ux-flash { animation: uxFlash 1.6s ease-out; }
+@keyframes uxFlash { 0%, 30% { box-shadow: 0 0 0 4px rgba(240,140,0,.75); } 100% { box-shadow: 0 0 0 4px rgba(240,140,0,0); } }
+@media (prefers-reduced-motion: reduce) { #p7 .ux-now .chip, #p7 .ux-flash { animation: none !important; } }
+
+/* 월 예상 청구서 */
+#p7 .calc-result .cr-bill { padding: 0; overflow: hidden; background: #fff; border: 1px solid #D3DCE7; border-radius: 14px; box-shadow: 0 6px 20px rgba(20,33,61,.08); }
+#p7 .bl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 16px 18px 14px; background: linear-gradient(135deg, #12305C 0%, #1E4C8F 100%); color: #fff; }
+#p7 .bl-tl { min-width: 0; }
+#p7 .bl-k { font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: #AFC8E8; }
+#p7 .bl-t { font-size: 17px; font-weight: 800; letter-spacing: -.02em; margin-top: 3px; color: #fff; }
+#p7 .bl-m { font-size: 12px; font-weight: 500; color: #CFE0F4; margin-top: 2px; }
+#p7 .bl-cr { flex: none; font-size: 12px; font-weight: 800; color: #14213D; background: #fff; border-radius: 6px; padding: 3px 9px; }
+#p7 .bl-body { padding: 2px 18px 8px; }
+#p7 .bl-sec { margin: 14px 0 2px; font-size: 12px; font-weight: 800; color: #1E4C8F; letter-spacing: .02em; }
+#p7 .bl-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 6px 0; font-size: 14px; line-height: 1.45; color: #1A2433; }
+#p7 .bl-l { min-width: 0; font-weight: 600; }
+#p7 .bl-row small { display: block; font-size: 11.5px; font-weight: 500; color: #5F6E82; line-height: 1.5; margin-top: 1px; }
+#p7 .bl-a { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#p7 .bl-row.disc .bl-a { color: #D9381E; }
+#p7 .bl-row .cr-data { font-size: 11px; vertical-align: 1px; }
+#p7 .bl-note { font-size: 11.5px; color: #5F6E82; padding: 2px 0 4px; }
+#p7 .bl-sub { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 10px -18px 6px; padding: 11px 18px 11px 15px; background: #E8F0FA; border-top: 1px solid #C9D8EA; border-bottom: 1px solid #C9D8EA; border-left: 5px solid #1E4C8F; font-size: 15px; font-weight: 800; color: #102A4C; }
+#p7 .bl-sub b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#p7 .bl-body > .bl-sub:last-child { margin-bottom: 0; }
+#p7 .bl-sum { margin: 14px 18px 0; padding: 6px 14px; background: #F1F5FA; border-radius: 10px; }
+#p7 .bl-srow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; font-size: 15px; font-weight: 700; color: #2A3A52; }
+#p7 .bl-srow + .bl-srow { border-top: 1px solid #DCE5F0; }
+#p7 .bl-srow b { font-size: 17px; font-weight: 800; color: #102A4C; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#p7 .bl-total.has-sum { padding-top: 12px; }
+#p7 .bl-cut { height: 0; margin: 8px 18px 0; border-top: 2px dashed #C9D3E0; }
+#p7 .bl-total { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 14px 18px 16px; }
+#p7 .bl-tl2 { font-size: 15px; font-weight: 800; color: #14213D; }
+#p7 .bl-tl2 small { display: block; font-size: 11.5px; font-weight: 600; color: #5F6E82; margin-top: 3px; }
+#p7 .bl-total > b { font-size: 30px; font-weight: 800; color: #14213D; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+#p7 .bl-total > b.ghost { color: #C5CED9; }
+#p7 .bl-save { margin: 0 18px 10px; padding: 8px 12px; border-radius: 9px; font-size: 13px; font-weight: 800; }
+#p7 .bl-save.good { background: #EAF6EE; color: #1E6B3A; }
+#p7 .bl-save.bad { background: #FDF0E8; color: #9A3412; }
+#p7 .bl-once { padding: 10px 18px 12px; background: #F6F8FB; border-top: 1px solid #E3E9F0; }
+#p7 .bl-once-h { font-size: 12px; font-weight: 800; color: #4A5A70; margin-bottom: 2px; }
+#p7 .bl-orow { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 4px 0; font-size: 13.5px; font-weight: 600; color: #1A2433; }
+#p7 .bl-orow small { display: block; font-size: 11.5px; font-weight: 500; color: #5F6E82; }
+#p7 .bl-orow small.w { color: #9A3412; }
+#p7 .bl-orow b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#p7 .bl-foot { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; padding: 11px 18px 14px; border-top: 1px solid #E3E9F0; }
+#p7 .bl-img { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 13px; font-weight: 800; color: #1E4C8F; background: #fff; border: 1.5px solid #1E4C8F; border-radius: 9px; padding: 6px 12px; cursor: pointer; }
+#p7 .bl-img:hover { background: #F3F7FC; }
+#p7 .bl-img svg { width: 16px; height: 16px; }
+#p7 .bl-foot > span { font-size: 11.5px; color: #5F6E82; }
+/* 다 고르기 전 */
+#p7 .bl-todo { list-style: none; margin: 0; padding: 14px 18px 4px; display: grid; gap: 9px; }
+#p7 .bl-todo li { display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; align-items: center; margin: 0; font-size: 14px; color: #8C98A8; }
+#p7 .bl-todo .n { grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #EEF2F6; font-size: 12.5px; font-weight: 800; }
+#p7 .bl-todo small { font-size: 12px; font-weight: 500; }
+#p7 .bl-todo li.done { color: #1E4C8F; }
+#p7 .bl-todo li.done .n { background: #1E4C8F; color: #fff; }
+#p7 .bl-todo li.now { color: #14213D; }
+#p7 .bl-todo li.now b { color: #C2410C; }
+#p7 .bl-todo li.now .n { background: #E8590C; color: #fff; box-shadow: 0 0 0 4px rgba(240,140,0,.2); }
+#p7 .bl-ghost { display: grid; gap: 9px; padding: 12px 18px 12px; }
+#p7 .bl-ghost i { display: block; height: 10px; border-radius: 5px; background: #EEF2F6; }
+#p7 .bl-ghost i:nth-child(2) { width: 82%; } #p7 .bl-ghost i:nth-child(3) { width: 64%; } #p7 .bl-ghost i.s { width: 42%; }
+
+/* 상담원 메모 (내부용) */
+#p7 .calc-result .cr-memo { padding: 0; overflow: hidden; background: #FFFBF2; border: 1px dashed #D9A55B; border-radius: 12px; box-shadow: none; }
+#p7 .cr-memo .mm-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 9px 14px; font-size: 13.5px; font-weight: 800; color: #7A3E00; background: #FFF1DA; border-bottom: 1px dashed #E8C38A; }
+#p7 .cr-memo .mm-h small { font-size: 11.5px; font-weight: 700; color: #8A4D0E; }
+#p7 .cr-memo .cr-box { background: none; color: #3A2A10; padding: 10px 14px; font-size: 12.5px; }
+#p7 .cr-memo .cr-box .h { margin: 0 0 3px; padding: 0; background: none; border: 0; font-size: 12px; color: #7A3E00; }
+#p7 .cr-memo .cr-box b { color: #5A2E00; }
+#p7 .cr-memo .cr-box + .cr-box { border-top: 1px dashed #EBD3AC; }
+
+@media (max-width: 760px) {
+  #p7 .cx-intro { padding: 11px 13px; font-size: 13px; }
+  #p7 .cx-intro-t span { display: block; }
+  #p7 .calc-toolbar { flex-wrap: wrap; }
+  #p7 .cx-steps { flex: 1 1 100%; order: 2; }
+  #p7 .calc-toolbar .calc-reset { order: 1; margin-left: auto; }
+  #p7 .cx-step { font-size: 12.5px; padding-right: 10px; }
+  #p7 .cx-step small { display: none; }
+  #p7 .ux-now > .cf-h { flex-wrap: wrap; row-gap: 2px; }
+  #p7 .bl-total > b { font-size: 26px; }
+}
+
+/* 둘러보기 · 청구서 이미지 (화면 전체) */
+.cx-tour { position: fixed; inset: 0; z-index: 2147483100; }
+.cx-tour[hidden], .bl-shot[hidden] { display: none; }
+.cx-tour-hole { position: fixed; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(12,22,40,.6); outline: 3px solid #F08C00; outline-offset: 2px; transition: left .25s, top .25s, width .25s, height .25s; pointer-events: none; }
+.cx-tour-card { position: fixed; width: min(340px, calc(100vw - 24px)); box-sizing: border-box; background: #fff; border-radius: 14px; padding: 16px 18px 14px; box-shadow: 0 14px 40px rgba(0,0,0,.3); font-family: inherit; transition: left .25s, top .25s; }
+.cx-tour-k { font-size: 12px; font-weight: 800; color: #E8590C; }
+.cx-tour-t { font-size: 17px; font-weight: 800; color: #14213D; margin: 3px 0 6px; letter-spacing: -.02em; }
+.cx-tour-d { font-size: 14px; line-height: 1.65; color: #34445A; }
+.cx-tour-d b { color: #14213D; }
+.cx-tour-b { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+.cx-tour-b span { flex: 1; }
+.cx-tour-b button { font-family: inherit; font-size: 13.5px; font-weight: 800; border-radius: 9px; padding: 7px 14px; cursor: pointer; border: 1px solid #D3DCE7; background: #fff; color: #34445A; }
+.cx-tour-b .cx-tour-n { background: #E8590C; border-color: #E8590C; color: #fff; }
+.cx-tour-b .cx-tour-x { border: 0; padding-left: 0; color: #5F6E82; background: none; }
+.cx-tour-b .cx-tour-p[disabled] { visibility: hidden; }
+.bl-shot { position: fixed; inset: 0; z-index: 2147483100; display: grid; place-items: center; padding: 16px; background: rgba(12,22,40,.6); }
+.bl-shot-in { display: flex; flex-direction: column; width: min(460px, 100%); max-height: calc(100vh - 32px); overflow: hidden; background: #fff; border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.3); font-family: inherit; }
+.bl-shot-h { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px 6px; font-size: 15px; font-weight: 800; color: #14213D; }
+.bl-shot-x { font-family: inherit; font-size: 16px; border: 0; background: none; color: #5F6E82; cursor: pointer; padding: 4px 6px; }
+.bl-shot-st { padding: 0 16px 10px; font-size: 13px; font-weight: 700; color: #4A5A70; }
+.bl-shot-st.ok { color: #1E6B3A; } .bl-shot-st.warn { color: #9A3412; }
+.bl-shot-img { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 0 16px; background: #EEF2F6; }
+.bl-shot-img img { display: block; width: 100%; height: auto; margin: 14px 0; border-radius: 10px; box-shadow: 0 4px 14px rgba(20,33,61,.15); }
+.bl-shot-b { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; }
+.bl-shot-b button, .bl-shot-b a { font-family: inherit; font-size: 13.5px; font-weight: 800; border-radius: 9px; padding: 8px 14px; cursor: pointer; text-decoration: none; border: 1px solid #D3DCE7; background: #fff; color: #34445A; }
+.bl-shot-b a { background: #1E4C8F; border-color: #1E4C8F; color: #fff; }
+
+/* 12.09 가독성 강화 : 큰 칸 테두리 · 칸 제목 진하고 크게 · 작은 이름표에 배경 · 칸 사이 간격 */
+#p7 .calc-form { gap: 20px; }
+#p7 .calc-form .cf-block { border-top: 1.5px solid #9DB3CE; border-right: 1.5px solid #9DB3CE; border-bottom: 1.5px solid #9DB3CE; border-left-width: 6px; box-shadow: 0 2px 10px rgba(20,33,61,.07); }
+#p7 .calc-form .cf-block > .cf-h { font-size: 15.5px; font-weight: 800; padding-top: 12px; padding-bottom: 12px; border-bottom-width: 1.5px; letter-spacing: -.02em; }
+#p7 .calc-form .cf-block[data-card] > .cf-h { background: #E6EEF8; border-bottom-color: #BCCDE3; color: #102A4C; }
+#p7 .calc-form .cf-block > .cf-h small { font-size: 12px; font-weight: 700; }
+#p7 .calc-form .cf-fold-t { font-size: 15.5px; }
+/* 작은 이름표 (속도 · WiFi · 메인TV 셋탑 · TV 추가 · 전화 …) */
+#p7 .calc-form .cf-lab,
+#p7 .calc-form .cf-row:not(.gift-w):not(.gift-u) > .lbl { box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 66px; width: auto; min-height: 34px; padding: 4px 10px; font-size: 13.5px; font-weight: 800; color: #17325C; background: #E2EAF5; border: 0; border-radius: 6px; text-align: center; line-height: 1.3; }
+#p7 .calc-form .cf-lab { margin-top: 1px; }
+#p7 .calc-form .cf-row:not(.gift-w):not(.gift-u) > .lbl { min-width: 104px; }
+/* 칸 안의 작은 제목 (상품 구분 · TV 옵션 · 베이스 인터넷 …) */
+#p7 .calc-form .cf-subh { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: #102A4C; margin-bottom: 9px; }
+#p7 .calc-form .cf-subh::before { content: ''; flex: none; width: 4px; height: 15px; border-radius: 2px; background: #1E4C8F; }
+#p7 .calc-form .cf-subh small { font-size: 12px; font-weight: 700; color: #4A5A70; margin-left: 0; }
+#p7 .calc-form .cf-sub { border-top: 1px solid #D5E0EC; padding-top: 12px; margin-top: 12px; }
+#p7 .calc-form .cf-note { font-size: 12.5px; color: #3E4E64; }
+@media (max-width: 760px) {
+  #p7 .calc-form { gap: 16px; }
+  #p7 .calc-form .cf-block > .cf-h { font-size: 15px; padding-top: 10px; padding-bottom: 10px; }
+  #p7 .calc-form .cf-lab { min-width: 52px; padding: 4px 7px; font-size: 12.5px; }
+  #p7 .calc-form .cf-row:not(.gift-w):not(.gift-u) > .lbl { min-width: 88px; font-size: 12.5px; }
+}
+
+/* 12.09 TV 옵션 : 메인 셋탑 · TV 추가 칸 길이를 맞춤 (이름표 | 선택칸 | 보기 버튼 세 칸 표) */
+#p7 .calc-form .cf-sub[data-b="tvopt"]:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; row-gap: 10px; align-items: center; }
+#p7 .calc-form .cf-sub[data-b="tvopt"] > :not(.cf-row) { grid-column: 1 / -1; }
+#p7 .calc-form .cf-sub[data-b="tvopt"] > .cf-subh { margin-bottom: 0; }
+#p7 .calc-form .cf-sub[data-b="tvopt"] > .cf-row:not([hidden]) { display: contents; }
+#p7 .calc-form .cf-sub[data-b="tvopt"] > .cf-row > .lbl { grid-column: 1; }
+#p7 .calc-form .cf-sub[data-b="tvopt"] > .cf-row > select { grid-column: 2; width: 100%; min-width: 0; max-width: none; margin: 0; }
+#p7 .calc-form .cf-sub[data-b="tvopt"] > .cf-row > .stb-view { grid-column: 3; margin-left: 0; }
+#p7 .calc-form .cf-sub[data-b="tvopt"] > .cf-row.has-stbv > #calcStb { flex: none; width: 100%; max-width: none; }
+#p7 .calc-form .cf-sub[data-b="tvopt"] > .tv-pick { grid-column: 2 / -1; margin: 0 0 2px 2px; }
+@media (max-width: 560px) {
+  #p7 .calc-form .cf-sub[data-b="tvopt"]:not([hidden]) { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+  #p7 .calc-form .cf-sub[data-b="tvopt"] > .cf-row > .lbl { grid-column: 1 / -1; justify-self: start; min-width: 0; min-height: 0; padding: 3px 9px; margin-top: 6px; }
+  #p7 .calc-form .cf-sub[data-b="tvopt"] > .cf-row > select { grid-column: 1; }
+  #p7 .calc-form .cf-sub[data-b="tvopt"] > .cf-row > .stb-view { grid-column: 2; }
+  #p7 .calc-form .cf-sub[data-b="tvopt"] > .tv-pick { grid-column: 1 / -1; margin-top: 4px; }
+}</style><div class="cx-intro"><div class="cx-intro-t"><b>주황 테두리 칸</b>을 차례로 누르면 옆에 <b>월 예상 청구서</b>가 바로 나와요. <span>KT NEW모든G는 요금할인 쿠폰 적용 가능</span></div><div class="cx-intro-b"><button type="button" class="cx-tour-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" fill="#fff"/></svg>처음이세요? 30초 둘러보기</button></div></div>
+<div class="calc-toolbar"><ol class="cx-steps" aria-label="진행 단계"><li><button type="button" class="cx-step" data-s="1"><span class="n">1</span><span class="t">통신사</span></button></li><li><button type="button" class="cx-step" data-s="2"><span class="n">2</span><span class="t">속도</span></button></li><li><button type="button" class="cx-step" data-s="3"><span class="n">3</span><span class="t">TV</span></button></li><li><button type="button" class="cx-step" data-s="4"><span class="n">4</span><span class="t">휴대폰<small>선택</small></span></button></li><li><button type="button" class="cx-step" data-s="5"><span class="n">5</span><span class="t">결합</span></button></li></ol><button class="calc-reset" type="button"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>새 상담 시작</button></div>
 <div class="calc-grid">
 <div class="calc-form">
 <style id="wgCalcLayoutCss">
@@ -2207,7 +2397,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
   }
 
   /* ── 상태 ─────────────────────────────────────────────── */
-  var S = { carrier: 'kt', ttgBase: '500M', ttgRep: 'base', ttgN: null, ttgSum: null, product: 0, speed: '', tv: '', wifi: true, stb: 0, tvAdd: 0, tvAdd2: 0, tvAdd3: 0, tvAdd4: 0, lines: [], bundle: 'none', rep: 0, pfBase: 'auto', splitTotal: 'eq', splitPf: 'ctb', day: 'wd', cur: null, gift: null, giftU: null, coupon: false,
+  var S = { pk: 0, carrier: 'kt', ttgBase: '500M', ttgRep: 'base', ttgN: null, ttgSum: null, product: 0, speed: '', tv: '', wifi: true, stb: 0, tvAdd: 0, tvAdd2: 0, tvAdd3: 0, tvAdd4: 0, lines: [], bundle: 'none', rep: 0, pfBase: 'auto', splitTotal: 'eq', splitPf: 'ctb', day: 'wd', cur: null, gift: null, giftU: null, coupon: false,
             cctv: 1, phAdd: '', phN: 1, optLte: false, optCare: false, optPkg: false, safe: false, skyTotal: false, amp: 0, tel: 0, telIl: 0, telIn: 0, telAi: 0, wifi7: false, lgPlan: 'basic' };      /* LG 소호 추가 · 옵션 · SKYLIFE 안심요금제 · WiFi 증폭기 · WiFi 7 (7D) · LG 인터넷 요금제 */
   function resetSoho(){ S.cctv = 1; S.phAdd = ''; S.phN = 1; S.optLte = false; S.optCare = false; S.optPkg = false; S.safe = false; S.skyTotal = false; S.amp = 0; S.tel = 0; S.telIl = 0; S.telIn = 0; S.telAi = 0; }
   function resetBundleOpts(){ S.rep = 0; S.pfBase = 'auto'; S.splitTotal = 'eq'; S.splitPf = 'ctb'; }
@@ -2229,7 +2419,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
   }
   /* 새 상담 : 처음 열었을 때 상태로 */
   function resetAll(){
-    MEMO = {};
+    MEMO = {}; S.pk = 0;
     S.carrier = 'kt'; S.product = 0; S.speed = ''; S.tv = ''; S.wifi = true; S.wifi7 = false; S.lgPlan = 'basic'; S.stb = 0; S.tvAdd = 0; S.tvAdd2 = 0; S.tvAdd3 = 0; S.tvAdd4 = 0;
     S.lines = []; S.bundle = 'none'; resetBundleOpts(); resetSoho(); S.day = 'wd'; S.ttgBase = '500M'; S.ttgRep = 'base'; S.ttgN = null; S.ttgSum = null; S.cur = null; S.gift = null; S.giftU = null; S.coupon = false;
     ['#calcCur', '#calcGift', '#calcGiftU'].forEach(function(sel){ var el = P7.querySelector(sel); if (el) el.value = ''; });
@@ -2469,8 +2659,276 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
     BUNDLES[S.carrier].forEach(function(bk){ var c = compute(S, bk[0]); if (c.ok && (!best || c.total < best.t)) best = { k: bk[0], t: c.total }; });
     if (best) S.bundle = best.k;
   }
+/* ── 12.09 읽기 쉬운 계산기 : 주황 테두리 따라 고르기 · 단계 표시줄 · 둘러보기 · 청구서 ───────────────
+     S.pk : 고른 칸 표시 (1 통신사 · 2 속도 · 4 TV) — 7 이 되면 청구서 · 칸은 잠그지 않음 (어느 칸부터 눌러도 됨)
+     주황 테두리 = 아직 안 고른 첫 칸 · 고를 게 하나뿐인 칸(속도 · TV)은 통신사를 고르면 자동으로 고른 것으로
+     저장된 상담을 불러오면 그대로 (예전 저장은 7) */
+  var LASTBILL = null, UXB = 0;                                                         /* UXB : 방금 고름 → 다음 칸이 화면 밖이면 보이게 */
+  var UX_BIT = [1, 2, 4];                                                               /* 단계 1 · 2 · 3 → 표시 */
+  function uxDone(){ return (S.pk & 7) === 7; }
+  function uxFirst(){ for (var i = 0; i < 3; i++) if (!(S.pk & UX_BIT[i])) return i + 1; return 0; }   /* 아직 안 고른 첫 단계 (없으면 0) */
+  function uxSkip(){
+    if (!(S.pk & 1)) return;
+    if (speeds(S).length <= 1) S.pk |= 2;
+    if (tvs(S).length <= 1) S.pk |= 4;
+  }
+  function uxHead(){
+    var h = 0;
+    ['.cx-head', '#mainNav', 'header'].forEach(function(sel){
+      var el = document.querySelector(sel); if (!el) return; var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+      if ((cs.position === 'fixed' || cs.position === 'sticky') && r.top <= 1 && r.bottom > h && r.height < window.innerHeight / 3) h = r.bottom;
+    });
+    return h;
+  }
+  function stepView(){
+    var pk = S.pk || 0, done3 = uxDone(), first = uxFirst(), np = noPhone(S.carrier), hasL = S.lines.length > 0;
+    P7.setAttribute('data-ux', pk & 1 ? 'c' : '0');
+    [['carrier', 1], ['speed', 2], ['tv', 4]].forEach(function(x){
+      if (!(pk & x[1])) Array.prototype.forEach.call(P7.querySelectorAll('[data-f="' + x[0] + '"] .chip.on'), function(c){ c.classList.remove('on'); });
+    });
+    var nowCard = ['', 'base', 'net', 'tv'][first] || '';
+    Array.prototype.forEach.call(P7.querySelectorAll('.calc-form .cf-block'), function(b){ b.classList.toggle('ux-now', !!nowCard && b.getAttribute('data-card') === nowCard); });
+    var now = first || (np || hasL ? 6 : 4);
+    Array.prototype.forEach.call(P7.querySelectorAll('.cx-step'), function(b){
+      var n = +b.getAttribute('data-s'), na = (n === 4 || n === 5) && np && done3,
+          done = !na && (n <= 3 ? !!(pk & UX_BIT[n - 1]) : ((n === 4 || n === 5) && done3 && hasL));
+      b.classList.toggle('done', done); b.classList.toggle('now', n === now); b.classList.toggle('na', na);
+      b.classList.toggle('lock', n > 3 && !done3); b.classList.toggle('ready', n === 6 && done3 && now !== 6);
+      b.querySelector('.n').textContent = done ? '✓' : n;
+      if (n === now) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    var nb = P7.querySelector('.cx-step.now'); if (nb) barTo(nb.closest('.cx-steps'), nb.parentNode);   /* 좁은 화면 : 지금 단계가 보이게 */
+    if (UXB){ UXB = 0;
+      var nx = first ? uxTarget(first) : null, rr = nx && nx.getBoundingClientRect();
+      if (rr && rr.top > window.innerHeight - 160) window.scrollBy({ top: Math.min(rr.top - uxHead() - 14, rr.top - window.innerHeight + Math.min(rr.height, window.innerHeight * 0.6) + 20), behavior: 'smooth' });
+    }
+  }
+  function barTo(bar, el){ if (bar.scrollWidth <= bar.clientWidth + 2) return; var x = el.offsetLeft - bar.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2; bar.scrollLeft = Math.max(0, x); }
+  function uxTarget(n){
+    if (n === 1) return $('[data-card="base"]');
+    if (n === 2) return $('[data-card="net"]');
+    if (n === 3) return $('[data-card="tv"]');
+    if (n === 4){ var m = $('[data-b="mobile"]'); return m && !m.hidden ? m : $('.calc-result'); }
+    if (n === 5){ var bd = $('[data-f="bundle"]'); return bd ? bd.closest('.cf-block') : null; }
+    return $('.cr-form') || $('.calc-result');
+  }
+  function uxGo(n){
+    var el = uxTarget(n); if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - uxHead() - 14;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    el.classList.remove('ux-flash'); void el.offsetWidth; el.classList.add('ux-flash');
+    clearTimeout(el.wgUxF); el.wgUxF = setTimeout(function(){ el.classList.remove('ux-flash'); }, 1700);
+  }
+
+  /* 다 고르기 전 : 빈 청구서 + 남은 것 */
+  function uxEmpty(){
+    var pk = S.pk || 0, first = uxFirst(), L = [['통신사', '① 에서 통신사를 눌러요'], ['속도', '② 인터넷 속도를 골라요'], ['TV', '③ TV 상품 (또는 인터넷 단독)을 골라요']];
+    LASTBILL = null;
+    $('.calc-result').innerHTML = '<div class="cr-card cr-bill bl-empty"><div class="bl-top"><div class="bl-tl"><div class="bl-k">월 예상 청구서</div><div class="bl-t">' + (pk & 1 ? esc(NAMES[S.carrier]) + ' · 고르는 중' : pk ? '고르는 중' : '아직 고른 상품이 없어요') + '</div><div class="bl-m">3가지만 고르면 여기에 바로 나와요</div></div></div>'
+      + '<ol class="bl-todo">' + L.map(function(x, i){ var d = !!(pk & UX_BIT[i]); return '<li class="' + (d ? 'done' : i + 1 === first ? 'now' : '') + '"><span class="n">' + (d ? '✓' : i + 1) + '</span><b>' + x[0] + '</b><small>' + x[1] + '</small></li>'; }).join('') + '</ol>'
+      + '<div class="bl-ghost" aria-hidden="true"><i></i><i></i><i></i><i class="s"></i></div><div class="bl-cut" aria-hidden="true"></div>'
+      + '<div class="bl-total"><div class="bl-tl2">매월 납부하실 금액<small>부가세 포함 · 3년 약정 기준</small></div><b class="ghost">– 원</b></div></div>';
+    var bar = $('.calc-bar'); if (bar) bar.querySelector('b').textContent = '-';
+    syncBar(); stepView();
+  }
+
+  /* 청구서 내용 (화면 · 이미지 공용) — 경품가이드 · 참고는 넣지 않음 (상담원 메모로 따로) */
+  function billModel(c){
+    var M = { cr: S.carrier, crn: NAMES[S.carrier], t: NAMES[S.carrier] + ' ' + c.wl.replace(/·/g, ' · '),
+              m: (c.bundle && c.bundle !== 'none' && c.bLabel ? c.bLabel + ' · ' : '') + '3년 약정 기준 · 부가세 포함',
+              rows: [], total: c.total, sum: c.n ? [{ l: c.wl.replace(/·/g, ' · '), a: c.wired }, { l: '휴대폰 ' + c.n + '회선', a: c.mobile, plus: true }] : null, saves: [], once: [] };
+    M.rows.push({ k: 'sec', l: c.wl.replace(/·/g, ' · ') });
+    c.items.forEach(function(it){ M.rows.push({ k: 'row', l: it.label, s: it.sub || '', a: it.amt, disc: it.kind === 'disc' || it.amt < 0, add: it.kind === 'add' }); });
+    M.rows.push({ k: 'sub', l: c.wl.replace(/·/g, ' · ') + ' 월 요금', a: c.wired });
+    if (c.n){
+      M.rows.push({ k: 'sec', l: '휴대폰 ' + c.n + '회선' });
+      c.lines.forEach(function(l){
+        M.rows.push({ k: 'row', l: l.no + '회선 · ' + l.name, tag: l.isNew ? fmtData(l.data) : '',
+          s: (l.isNew ? '월정액 ' : '현재 요금 ') + won(l.list) + (l.sel ? ' − 선택약정 ' + won(l.sel) : '') + (l.disc ? ' − 결합 ' + won(l.disc) + (l.tag ? ' (' + l.tag + ')' : '') : (l.tag ? ' · ' + l.tag + ' → 할인 0원' : '')),
+          a: l.pay });
+      });
+      if (c.phoneTotalDisc) M.rows.push({ k: 'row', l: '결합 할인 (휴대폰)', s: c.bLabel || '', a: -c.phoneTotalDisc, disc: true });
+      else { var ld = c.lines.reduce(function(a, l){ return a + l.disc; }, 0); if (ld) M.rows.push({ k: 'note', l: '휴대폰 결합 할인 ' + won(ld) + ' — 위 회선 요금에 이미 반영' }); }
+      c.lines.forEach(function(l){ if (l.wfAmt) M.rows.push({ k: 'row', l: '복지할인 (' + l.no + '회선)', s: WF_NAME[l.wf] + (l.wfChk ? ' · 고객센터 확인 필요' : ''), a: -l.wfAmt, disc: true }); });
+      M.rows.push({ k: 'sub', l: '휴대폰 월 요금', a: c.mobile });
+    }
+    if (S.cur){
+      var d = S.cur - c.total;
+      M.saves.push(d >= 0 ? { good: true, t: '지금보다 월 ' + won(d) + ' 절감 · 3년이면 ' + won(d * 36) } : { good: false, t: '지금보다 월 ' + won(-d) + ' 증가' });
+      var b3 = benefit3(c);
+      if (b3) M.saves.push(b3.total >= 0 ? { good: true, t: '사은품 포함 3년(36개월) 총 ' + won(b3.total) + ' 혜택' } : { good: false, t: '사은품 포함 3년 총 ' + won(-b3.total) + ' 손해 (이미지 · 안내 문구엔 안 넣음)' });
+    }
+    if (c.install) M.once.push({ l: '설치비', a: c.install.fee, s: '평일 기준' + (c.install.other == null ? '' : ' · 주말 · 야간 ' + (c.install.other === c.install.fee ? '동일' : won(c.install.other))) + (c.install.item ? ' · ' + c.install.item : ''), warn: c.install.other != null && c.install.other !== c.install.fee });
+    if (c.usim) M.once.push({ l: '유심비', a: c.usim, s: won(RULES.usimFee) + ' × ' + (c.usim / RULES.usimFee) + '회선' });
+    return M;
+  }
+  function blAmt(r){ return r.disc && r.a < 0 ? '−' + won(-r.a) : (r.add && r.a > 0 ? '+' : '') + won(r.a); }
+  function billHtml(c){
+    var M = billModel(c); LASTBILL = M;
+    var h = '<div class="cr-card cr-bill"><div class="bl-top"><div class="bl-tl"><div class="bl-k">월 예상 청구서</div><div class="bl-t">' + esc(M.t) + '</div><div class="bl-m">' + esc(M.m) + '</div></div><span class="bl-cr" data-c="' + esc(M.cr) + '">' + esc(M.crn) + '</span></div><div class="bl-body">';
+    M.rows.forEach(function(r){
+      if (r.k === 'sec') h += '<div class="bl-sec">' + esc(r.l) + '</div>';
+      else if (r.k === 'sub') h += '<div class="bl-sub"><span>' + esc(r.l) + '</span><b>' + won(r.a) + '</b></div>';
+      else if (r.k === 'note') h += '<div class="bl-note">' + esc(r.l) + '</div>';
+      else h += '<div class="bl-row' + (r.disc ? ' disc' : '') + '"><div class="bl-l">' + esc(r.l) + (r.tag ? ' <span class="cr-data">' + esc(r.tag) + '</span>' : '') + (r.s ? '<small>' + esc(r.s) + '</small>' : '') + '</div><div class="bl-a">' + blAmt(r) + '</div></div>';
+    });
+    h += '</div><div class="bl-cut" aria-hidden="true"></div>';
+    if (M.sum) h += '<div class="bl-sum">' + M.sum.map(function(x){ return '<div class="bl-srow"><span>' + esc(x.l) + '</span><b>' + (x.plus ? '+ ' : '') + won(x.a) + '</b></div>'; }).join('') + '</div>';
+    h += '<div class="bl-total' + (M.sum ? ' has-sum' : '') + '"><div class="bl-tl2">매월 납부하실 금액<small>부가세 포함 · 3년 약정 기준</small></div><b>' + won(M.total) + '</b></div>';
+    M.saves.forEach(function(x){ h += '<div class="bl-save ' + (x.good ? 'good' : 'bad') + '">' + esc(x.t) + '</div>'; });
+    if (M.once.length) h += '<div class="bl-once"><div class="bl-once-h">1회 청구</div>' + M.once.map(function(o){ return '<div class="bl-orow"><span>' + esc(o.l) + '<small' + (o.warn ? ' class="w"' : '') + '>' + esc(o.s) + '</small></span><b>' + won(o.a) + '</b></div>'; }).join('') + '</div>';
+    h += '<div class="bl-foot"><button type="button" class="bl-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>청구서 이미지 복사</button><span>고객용 내용만 담겨요 (경품 · 메모 제외)</span></div></div>';
+    return h;
+  }
+
+  /* 청구서 이미지 — 고객에게 보내는 용도 (경품가이드 · 참고 · 손해 문구 없음) */
+  function billCanvas(M){
+    var W = 420, P = 22, SC = 2, F = '"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    function run(ctx){
+      var y = 0, AW = 96;
+      function font(sz, w){ ctx.font = (w || 500) + ' ' + sz + 'px ' + F; }
+      function wrap(t, sz, w, maxW){ font(sz, w); var out = [], line = ''; String(t).split(/(\s+)/).forEach(function(tok){ var tr = line + tok; if (ctx.measureText(tr).width > maxW && line.trim()){ out.push(line.trim()); line = tok.trim(); } else line = tr; }); if (line.trim()) out.push(line.trim()); return out; }
+      function text(t, x, yy, sz, w, col, al){ font(sz, w); ctx.fillStyle = col; ctx.textAlign = al || 'left'; ctx.fillText(t, x, yy); }
+      /* 머리 */
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, 5000);
+      var g = ctx.createLinearGradient(0, 0, W, 96); g.addColorStop(0, '#12305C'); g.addColorStop(1, '#1E4C8F'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 96);
+      text('월 예상 청구서', P, 28, 12, 800, '#AFC8E8');
+      var tl = wrap(M.t, 18, 800, W - P * 2 - 70); text(tl[0], P, 54, 18, 800, '#fff');
+      text(M.m, P, 78, 12, 500, '#CFE0F4');
+      font(12, 800); var bw = ctx.measureText(M.crn).width + 18; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(W - P - bw, 16, bw, 24, 6) : ctx.rect(W - P - bw, 16, bw, 24); ctx.fill(); text(M.crn, W - P - bw / 2, 33, 12, 800, '#14213D', 'center');
+      y = 104;
+      M.rows.forEach(function(r){
+        if (r.k === 'sec'){ y += y > 110 ? 30 : 18; text(r.l, P, y, 12, 800, '#1E4C8F'); y += 6; return; }
+        if (r.k === 'note'){ var nl = wrap(r.l, 11.5, 500, W - P * 2); nl.forEach(function(s){ y += 16; text(s, P, y, 11.5, 500, '#6B7A8C'); }); y += 4; return; }
+        if (r.k === 'sub'){ y += 10; ctx.fillStyle = '#E8F0FA'; ctx.fillRect(0, y, W, 42); ctx.fillStyle = '#1E4C8F'; ctx.fillRect(0, y, 5, 42); ctx.fillStyle = '#C9D8EA'; ctx.fillRect(0, y, W, 1); ctx.fillRect(0, y + 41, W, 1); text(r.l, P, y + 27, 15, 800, '#102A4C'); text(won(r.a), W - P, y + 28, 17, 800, '#102A4C', 'right'); y += 46; return; }
+        var ll = wrap(r.l + (r.tag ? ' (' + r.tag + ')' : ''), 14, 600, W - P * 2 - AW - 8); y += 22;
+        ll.forEach(function(s, i){ if (i) y += 19; text(s, P, y, 14, 600, '#1A2433'); });
+        text(blAmt(r), W - P, y - (ll.length - 1) * 19, 14, 700, r.disc ? '#D9381E' : '#1A2433', 'right');
+        if (r.s) wrap(r.s, 11.5, 500, W - P * 2 - AW - 8).forEach(function(s){ y += 16; text(s, P, y, 11.5, 500, '#6B7A8C'); });
+        y += 2;
+      });
+      y += 16; ctx.strokeStyle = '#C9D3E0'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(P, y); ctx.lineTo(W - P, y); ctx.stroke(); ctx.setLineDash([]);
+      if (M.sum){ y += 16; var sh = M.sum.length * 32 + 12; ctx.fillStyle = '#F1F5FA'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(P, y, W - P * 2, sh, 10) : ctx.rect(P, y, W - P * 2, sh); ctx.fill();
+        M.sum.forEach(function(x, i){ var yy = y + 6 + i * 32 + 22; if (i){ ctx.fillStyle = '#DCE5F0'; ctx.fillRect(P + 14, y + 6 + i * 32, W - P * 2 - 28, 1); } text(x.l, P + 14, yy, 15, 700, '#2A3A52'); text((x.plus ? '+ ' : '') + won(x.a), W - P - 14, yy, 17, 800, '#102A4C', 'right'); });
+        y += sh; }
+      y += 40; text('매월 납부하실 금액', P, y - 6, 15, 800, '#14213D'); text(won(M.total), W - P, y + 4, 30, 800, '#14213D', 'right');
+      text('부가세 포함 · 3년 약정 기준', P, y + 13, 11.5, 500, '#6B7A8C'); y += 26;
+      M.saves.filter(function(x){ return x.good; }).forEach(function(x){ y += 8; ctx.fillStyle = '#EAF6EE'; ctx.fillRect(P, y, W - P * 2, 32); text(x.t, P + 12, y + 21, 13, 800, '#1E6B3A'); y += 32; });
+      if (M.once.length){
+        y += 14; var oy = y; var hh = 30 + M.once.reduce(function(a, o){ return a + 22 + wrap(o.s, 11.5, 500, W - P * 2 - AW).length * 16; }, 0);
+        ctx.fillStyle = '#F6F8FB'; ctx.fillRect(0, oy, W, hh + 6); ctx.fillStyle = '#E3E9F0'; ctx.fillRect(0, oy, W, 1);
+        y += 22; text('1회 청구', P, y, 12, 800, '#55657A');
+        M.once.forEach(function(o){ y += 22; text(o.l, P, y, 13.5, 600, '#1A2433'); text(won(o.a), W - P, y, 13.5, 700, '#1A2433', 'right'); wrap(o.s, 11.5, 500, W - P * 2 - AW).forEach(function(s){ y += 16; text(s, P, y, 11.5, 500, '#6B7A8C'); }); });
+        y = oy + hh + 6;
+      }
+      var dt = new Date(), p2 = function(n){ return (n < 10 ? '0' : '') + n; };
+      y += 4; wrap('※ 예상 금액이며, 실제 청구 금액은 통신사 심사 · 가입 조건에 따라 달라질 수 있어요. 견적일 ' + dt.getFullYear() + '.' + p2(dt.getMonth() + 1) + '.' + p2(dt.getDate()), 11, 500, W - P * 2).forEach(function(s){ y += 16; text(s, P, y, 11, 500, '#8A97A8'); });
+      return y + 18;
+    }
+    var m = document.createElement('canvas').getContext('2d'), H = run(m);
+    var cv = document.createElement('canvas'); cv.width = W * SC; cv.height = Math.ceil(H * SC);
+    var ctx = cv.getContext('2d'); ctx.scale(SC, SC); run(ctx);
+    return cv;
+  }
+  var SHOT = null;
+  function billImage(){
+    if (!LASTBILL) return;
+    var cv = billCanvas(LASTBILL), url = cv.toDataURL('image/png');
+    if (!SHOT){
+      SHOT = document.createElement('div'); SHOT.className = 'bl-shot'; SHOT.hidden = true;
+      SHOT.innerHTML = '<div class="bl-shot-in" role="dialog" aria-label="청구서 이미지"><div class="bl-shot-h">청구서 이미지<button type="button" class="bl-shot-x" aria-label="닫기">✕</button></div><div class="bl-shot-st"></div><div class="bl-shot-img"><img alt="월 예상 청구서"></div><div class="bl-shot-b"><button type="button" class="bl-shot-re">다시 복사</button><a class="bl-shot-dl" download="월예상청구서.png">이미지 저장</a></div></div>';
+      document.body.appendChild(SHOT);
+      SHOT.addEventListener('click', function(e){ if (e.target === SHOT || e.target.closest('.bl-shot-x')) SHOT.hidden = true; else if (e.target.closest('.bl-shot-re')) copy(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && SHOT && !SHOT.hidden) SHOT.hidden = true; });
+    }
+    SHOT.querySelector('img').src = url; SHOT.querySelector('.bl-shot-dl').href = url; SHOT.hidden = false;
+    var stEl = SHOT.querySelector('.bl-shot-st');
+    function copy(){
+      stEl.className = 'bl-shot-st'; stEl.textContent = '복사하는 중…';
+      try {
+        cv.toBlob(function(b){
+          if (!b || !navigator.clipboard || !window.ClipboardItem){ stEl.className = 'bl-shot-st warn'; stEl.textContent = '이 브라우저는 이미지 복사가 안 돼요 — 「이미지 저장」 후 보내 주세요'; return; }
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(function(){ stEl.className = 'bl-shot-st ok'; stEl.textContent = '✓ 복사했어요 — 카톡 · 문자 대화창에 붙여넣기 (Ctrl+V)'; },
+            function(){ stEl.className = 'bl-shot-st warn'; stEl.textContent = '복사가 막혔어요 — 「다시 복사」 또는 「이미지 저장」을 눌러 주세요'; });
+        }, 'image/png');
+      } catch (e) { stEl.className = 'bl-shot-st warn'; stEl.textContent = '「이미지 저장」 후 보내 주세요'; }
+    }
+    copy();
+  }
+
+  /* 30초 둘러보기 */
+  var TOUR = [
+    ['.cx-steps', '진행 순서', '이 순서대로 진행해요. 지금 할 차례는 <b>주황색</b>, 끝난 단계엔 <b>✓</b>가 붙어요. 누르면 그 칸으로 이동해요.'],
+    ['[data-card="base"]', '① 통신사부터 눌러요', '<b>주황 테두리</b> 칸이 다음에 선택할 곳이에요. 하나 선택하면 테두리가 <b>② 속도 → ③ TV</b>로 넘어가요. 다른 칸을 먼저 눌러도 괜찮아요.'],
+    ['[data-b="mobile"]', '휴대폰 결합은 필요할 때만', '결합할 휴대폰을 추가하면 <b>⑥ 결합 할인</b>에서 가장 싼 결합이 자동으로 골라져요.'],
+    ['.calc-result', '결과는 청구서로', '월 요금 · 할인 · 설치비가 <b>청구서처럼</b> 정리돼요. <b>「청구서 이미지 복사」</b>로 고객에게 바로 보내고, 경품가이드는 아래 <b>상담원 메모</b>에만 나와요.'],
+    ['.cx-step[data-s="6"]', '마지막은 접수양식', '청구서 아래 <b>「유선 접수양식 작성 →」</b>을 누르면 6번 접수양식이 자동으로 채워져요.']
+  ];
+  var TR = null, TI = 0;
+  TOUR = TOUR.filter(function(t){ return P7.querySelector(t[0]); });                     /* 화면에 없는 단계는 빼고 (예: 접수양식이 없는 계산기) */
+  function tourEl(i){ var el = P7.querySelector(TOUR[i][0]); return el && el.getClientRects().length ? el : null; }
+  function tourPlace(){
+    if (!TR || TR.hidden) return;
+    var el = tourEl(TI); if (!el) return;
+    var r = el.getBoundingClientRect(), pad = 8, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var top = Math.max(4, r.top - pad), bot = Math.min(vh - 4, r.bottom + pad), hole = TR.querySelector('.cx-tour-hole'), card = TR.querySelector('.cx-tour-card');
+    hole.style.left = Math.max(4, r.left - pad) + 'px'; hole.style.top = top + 'px'; hole.style.width = (Math.min(vw - 4, r.right + pad) - Math.max(4, r.left - pad)) + 'px'; hole.style.height = Math.max(0, bot - top) + 'px';
+    var cw = card.offsetWidth, ch = card.offsetHeight, cy;
+    if (vh - bot >= ch + 14) cy = bot + 12; else if (top >= ch + 14) cy = top - ch - 12; else cy = vh - ch - 12;
+    var cx = Math.min(Math.max(12, r.left), vw - cw - 12);
+    card.style.left = cx + 'px'; card.style.top = Math.max(12, cy) + 'px';
+  }
+  function tourShow(i){
+    while (i < TOUR.length && !tourEl(i)) i++;
+    if (i >= TOUR.length){ tourEnd(); return; }
+    TI = i; var el = tourEl(i), r = el.getBoundingClientRect(), hd = uxHead(), vh = window.innerHeight;
+    var y = r.height < (vh - hd) * 0.55 ? r.top + window.pageYOffset - hd - (vh - hd - r.height) * 0.3 : r.top + window.pageYOffset - hd - 16;
+    var bar = el.closest('.cx-steps'); if (bar) barTo(bar, el);
+    window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+    TR.querySelector('.cx-tour-k').textContent = (i + 1) + ' / ' + TOUR.length;
+    TR.querySelector('.cx-tour-t').textContent = TOUR[i][1];
+    TR.querySelector('.cx-tour-d').innerHTML = TOUR[i][2];
+    TR.querySelector('.cx-tour-p').disabled = i === 0;
+    TR.querySelector('.cx-tour-n').textContent = i === TOUR.length - 1 ? '시작하기' : '다음';
+    tourPlace(); setTimeout(tourPlace, 60);
+  }
+  function tourEnd(){ if (TR) TR.hidden = true; document.documentElement.classList.remove('cx-touring'); stepView(); }
+  function tour(i){
+    try { localStorage.setItem('wgCalcTour1', '1'); } catch (e) {}
+    if (!TR){
+      TR = document.createElement('div'); TR.className = 'cx-tour'; TR.hidden = true;
+      TR.innerHTML = '<div class="cx-tour-hole"></div><div class="cx-tour-card" role="dialog" aria-label="요금계산기 둘러보기"><div class="cx-tour-k"></div><div class="cx-tour-t"></div><div class="cx-tour-d"></div><div class="cx-tour-b"><button type="button" class="cx-tour-x">닫기</button><span></span><button type="button" class="cx-tour-p">이전</button><button type="button" class="cx-tour-n">다음</button></div></div>';
+      document.body.appendChild(TR);
+      TR.addEventListener('click', function(e){
+        if (e.target.closest('.cx-tour-x')) tourEnd();
+        else if (e.target.closest('.cx-tour-p')) tourShow(Math.max(0, TI - 1));
+        else if (e.target.closest('.cx-tour-n')){ if (TI >= TOUR.length - 1){ tourEnd(); if (uxFirst()) uxGo(uxFirst()); } else tourShow(TI + 1); }
+      });
+      document.addEventListener('keydown', function(e){ if (!TR || TR.hidden) return; if (e.key === 'Escape') tourEnd(); else if (e.key === 'ArrowRight') TR.querySelector('.cx-tour-n').click(); else if (e.key === 'ArrowLeft' && TI) tourShow(TI - 1); });
+      window.addEventListener('resize', tourPlace); window.addEventListener('scroll', tourPlace, { passive: true });
+    }
+    TR.hidden = false; document.documentElement.classList.add('cx-touring'); tourShow(i || 0);
+  }
+  /* 처음 여는 사람에게 한 번만 자동으로 */
+  (function(){
+    function seen(){ try { return localStorage.getItem('wgCalcTour1'); } catch (e) { return '1'; } }
+    function chk(){ if (!P7.classList.contains('active') || seen() || navigator.webdriver) return;
+      try { localStorage.setItem('wgCalcTour1', '1'); } catch (e) {}
+      setTimeout(function(){ if (P7.classList.contains('active') && !S.pk) tour(0); }, 600); }
+    if (window.MutationObserver) new MutationObserver(chk).observe(P7, { attributes: true, attributeFilter: ['class'] });
+    setTimeout(chk, 900);
+  })();
+  P7.addEventListener('click', function(e){
+    if (!e.target.closest) return;
+    var st = e.target.closest('.cx-step'); if (st){ uxGo(+st.getAttribute('data-s')); return; }
+    if (e.target.closest('.cx-tour-go')){ tour(0); return; }
+    if (e.target.closest('.bl-img')) billImage();
+  });
+
   function renderResult(){
     normalize();
+    uxSkip();
+    if (!uxDone()){ uxEmpty(); return; }
     autoBundle();
     var gu = giftUOn(); show('giftu', gu); var gun = P7.querySelector('[data-n="giftu"]'); if (gun) gun.hidden = !gu;
     /* 결합 비교 */
@@ -2559,45 +3017,12 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
       if (cl && cl.wfAmt != null) sum.innerHTML += '<span class="ln-wfsum">복지할인 · ' + WF_NAME[cl.wf] + ' −' + won(cl.wfAmt) + ' → 결합 · 복지 반영 <b>' + won(cl.wfPay) + '</b>' + (cl.wfChk ? ' <em>고객센터 확인 필요</em>' : '') + '</span><span class="ln-wfnote">※ 복지할인 등록은 고객이 고객센터로 직접 신청 권장</span>';
     });
 
-    var h = '';
-    h += '<div class="cr-card cr-head"><div class="cr-total"><div class="t1"><span>월 예상 요금</span><span>부가세 포함</span></div><div class="t2">' + won(c.total) + '</div>'
-       + '<div class="t3">' + c.wl + ' ' + won(c.wired) + (c.n ? ' + 휴대폰 ' + c.n + '회선 ' + won(c.mobile) : '') + '</div></div>';
-    if (S.cur){
-      var d = S.cur - c.total;
-      h += '<div class="cr-save ' + (d >= 0 ? 'down' : 'up') + '">' + (d >= 0 ? '현재보다 월 ' + won(d) + ' 절감 · 3년(36개월) ' + won(d * 36) : '현재보다 월 ' + won(-d) + ' 증가') + '</div>';
-      var b3 = benefit3(c);
-      if (b3) h += '<div class="cr-save ' + (b3.total >= 0 ? 'down' : 'up') + '">3년(36개월) 사은품 포함 : ' + (b3.total >= 0 ? '총 ' + won(b3.total) + ' 혜택' : '총 ' + won(-b3.total) + ' 손해 (고객 안내 문구엔 안 넣음)') + '</div>';
-    }
-    h += '</div><div class="cr-card"><table class="cr-tbl"><tbody><tr class="sec"><td colspan="2">' + c.wl.replace(/·/g, ' · ') + '</td></tr>';
-    c.items.forEach(function(it){
-      h += '<tr class="' + (it.kind === 'disc' ? 'disc' : '') + '"><td>' + esc(it.label) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</td><td class="a">' + (it.amt < 0 ? '' : (it.kind === 'add' ? '+' : '')) + won(it.amt) + '</td></tr>';
-    });
-    h += '<tr class="sub"><td>' + c.wl + ' 월 요금</td><td class="a">' + won(c.wired) + '</td></tr>';
-    if (c.n){
-      h += '<tr class="sec"><td colspan="2">휴대폰</td></tr>';
-      c.lines.forEach(function(l){
-        h += '<tr><td>' + l.no + '회선 · ' + esc(l.name) + (l.isNew && fmtData(l.data) ? ' <span class="cr-data">' + esc(fmtData(l.data)) + '</span>' : '') + '<small>' + (l.isNew ? '월정액 ' : '현재 요금 ') + won(l.list) + (l.sel ? ' − 선택약정 ' + won(l.sel) : '') + (l.disc ? ' − <span class="cr-bdisc">결합 ' + won(l.disc) + (l.tag ? ' (' + esc(l.tag) + ')' : '') + '</span>' : (l.tag ? ' · ' + esc(l.tag) + ' → 할인 0원' : '')) + '</small></td><td class="a">' + won(l.pay) + '</td></tr>';
-      });
-      if (c.phoneTotalDisc) h += '<tr class="disc"><td>결합 할인 (휴대폰)<small>' + esc(c.bLabel) + '</small></td><td class="a">' + won(-c.phoneTotalDisc) + '</td></tr>';
-      else { var lineDisc = c.lines.reduce(function(a, l){ return a + l.disc; }, 0);                 /* 회선마다 나눈 결합 할인 합계 (위 회선 요금에 이미 반영 · 표시만) */
-        if (lineDisc) h += '<tr class="disc bsum"><td>결합 할인 (휴대폰) 합계<small>' + esc(c.bLabel) + ' · 위 회선별 요금에 반영됨</small></td><td class="a">' + won(-lineDisc) + '</td></tr>'; }
-      c.lines.forEach(function(l){ if (l.wfAmt) h += '<tr class="disc"><td>복지할인 (' + l.no + '회선)<small>' + WF_NAME[l.wf] + (l.wfChk ? ' · 고객센터 확인 필요' : '') + '</small></td><td class="a">' + won(-l.wfAmt) + '</td></tr>'; });
-      h += '<tr class="sub"><td>휴대폰 전체 월 요금</td><td class="a">' + won(c.mobile) + '</td></tr>';
-    }
-    h += '</tbody></table>';
-
-    var once = [];
-    /* 설치비 : 평일 기준 고정 · 주말·야간 금액은 괄호로 */
-    if (c.install) once.push('설치비 <b>' + won(c.install.fee) + '</b> <span style="color:#1F4E8C;font-weight:800;">평일</span>'
-      + ' <span style="color:#6B7C8F;">(' + (c.install.other == null ? '' : '주말·야간 ' + (c.install.other === c.install.fee ? '동일' : '<b style="color:#C2410C;">' + won(c.install.other) + '</b>') + ' · ') + esc(c.install.item) + ')</span>');
-    if (c.usim) once.push('유심비 <b>' + won(c.usim) + '</b> <span style="color:#6B7C8F;">(' + won(RULES.usimFee) + ' × ' + (c.usim / RULES.usimFee) + '회선)</span>');
-    if (once.length) h += '<div class="cr-box"><div class="h">1회 청구</div>' + once.join('<br>') + '</div>';
-
+    var h = billHtml(c);
     var gifts = c.row.gifts.filter(function(g){ return (g.lo != null || g.hi != null) && !(S.carrier === 'skt' && /SKB/.test(g.label)) && !(S.carrier === 'skb' && /SKT/.test(g.label)); });
-    h += '<div class="cr-box"><div class="h">경품가이드 (단위: 만원)</div>' + (gifts.length ? gifts.map(function(g){ return (g.label ? g.label + ' : ' : '') + '하한 <b>' + man(g.lo) + '</b> ~ 상한 <b>' + man(g.hi) + '</b>'; }).join('<br>') : (S.carrier === 'soho' ? 'LG 소호는 경품가이드 없음' : '요금표에 경품가이드 없음')) + '</div>';
-    if (c.notes.length) h += '<div class="cr-box"><div class="h">참고</div>' + c.notes.map(esc).join('<br>') + '</div>';
-    h += '</div>';
-
+    h += '<div class="cr-card cr-memo"><div class="mm-h">상담원 메모<small>내부용 · 고객에게 보내지 마세요</small></div>'
+       + '<div class="cr-box"><div class="h">경품가이드 (단위: 만원)</div>' + (gifts.length ? gifts.map(function(g){ return (g.label ? g.label + ' : ' : '') + '하한 <b>' + man(g.lo) + '</b> ~ 상한 <b>' + man(g.hi) + '</b>'; }).join('<br>') : (S.carrier === 'soho' ? 'LG 소호는 경품가이드 없음' : '요금표에 경품가이드 없음')) + '</div>'
+       + (c.notes.length ? '<div class="cr-box"><div class="h">참고</div>' + c.notes.map(esc).join('<br>') + '</div>' : '')
+       + '</div>';
     h += '<div class="cr-card cr-msg"><div class="cr-box"><div class="h">고객 안내 문구</div><textarea readonly spellcheck="false">' + esc(message(c)) + '</textarea><div class="cr-acts"><button type="button" class="cr-copy">안내 문구 복사</button>' + (wiredForm() ? '<button type="button" class="cr-form">유선 접수양식 작성 →</button>' : '') + '</div>'   /* 한 줄 좌우 */
        + (wiredForm() ? '<div class="cr-form-tip">가입통신사 · 인터넷 · TV · 결합 · 월요금 · 설치비 · 현금사은품 · 기타요청사항을 6번 유선 접수양식에 채웁니다' + (USIM_TAB[S.carrier] ? ' · 유심 신규 회선이 있으면 요금제 · 결합종류를 유심 양식에도 채웁니다' : '') + '</div>' : '')
        + '</div></div>';
@@ -2606,14 +3031,14 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
     var mt = P7.querySelector('.cr-msg textarea');   /* 안내 문구가 잘리지 않게 내용 높이에 맞춤 */
     if (mt){ mt.style.height = 'auto'; mt.style.height = (mt.scrollHeight + 2) + 'px'; }
     var bar = $('.calc-bar'); if (bar) bar.querySelector('b').textContent = won(c.total);
-    syncBar();
+    syncBar(); stepView();
   }
 
   /* 모바일 하단 월 합계 바 — 결과가 화면 아래에 있을 때만 */
   function syncBar(){
     var bar = $('.calc-bar'), res = $('.calc-result');
     if (!bar || !res) return;
-    var on = P7.classList.contains('active') && window.matchMedia('(max-width: 820px)').matches
+    var on = uxDone() && P7.classList.contains('active') && window.matchMedia('(max-width: 820px)').matches
           && res.getBoundingClientRect().top > window.innerHeight - 40;
     bar.classList.toggle('on', on);
   }
@@ -2965,6 +3390,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
       else if (f === 'ttgbase') S.ttgBase = v;
       else if (f === 'ttgrep') S.ttgRep = v;
       else if (f === 'bundle') S.bundle = v;
+      var _ns = { carrier: 1, speed: 2, tv: 4 }[f]; if (_ns && !(S.pk & _ns)){ S.pk |= _ns; UXB = 1; }   /* 12.09 : 고르면 주황 테두리가 다음 칸으로 */
       if (f === 'bundle') renderResult(); else renderForm();
       return;
     }
