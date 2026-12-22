@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<script>window.CX_BUILD = "2c65b0d44e1c";</script>
+<script>window.CX_BUILD = "6e284acf740f";</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>웨이브넷 요금계산기</title>
@@ -1339,6 +1339,9 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
 #p7 .bl-sub { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 10px -18px 6px; padding: 11px 18px 11px 15px; background: #E8F0FA; border-top: 1px solid #C9D8EA; border-bottom: 1px solid #C9D8EA; border-left: 5px solid #1E4C8F; font-size: 15px; font-weight: 800; color: #102A4C; }
 #p7 .bl-sub b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #p7 .bl-body > .bl-sub:last-child { margin-bottom: 0; }
+#p7 .bl-tot { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 8px 0 2px; border-top: 1px solid #D5DEEA; font-size: 13.5px; font-weight: 700; color: #3A4A5E; }
+#p7 .bl-tot b { font-size: 14px; font-weight: 800; color: #1A2433; font-variant-numeric: tabular-nums; }
+#p7 .bl-tot.disc b { color: #D9381E; }
 #p7 .bl-sum { margin: 14px 18px 0; padding: 6px 14px; background: #F1F5FA; border-radius: 10px; }
 #p7 .bl-srow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; font-size: 15px; font-weight: 700; color: #2A3A52; }
 #p7 .bl-srow + .bl-srow { border-top: 1px solid #DCE5F0; }
@@ -2734,12 +2737,59 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
   }
 
   /* 청구서 내용 (화면 · 이미지 공용) — 경품가이드 · 참고는 넣지 않음 (상담원 메모로 따로) */
+  /* ── 12.22 청구서 상세 (KT · SK · LG) : 인터넷 · WiFi · TV · 셋탑 · 추가 TV · 할인을 따로 — 표시만 나눔 (계산은 compute 그대로)
+     TV 요금 = 요금표 번들 − 인터넷 단독 − 기본 셋탑 + 인터넷 · TV 결합할인 · 합계가 compute 와 다르면 null (예전 표시로)
+     multi : 추가 셋탑 임대료에서 빠지는 할인 (스마트3 다셋탑 50% · 애플 프로모션 · LG UHD3 : 공식 임대료 4,400 인데 추단 요금에는 2,200 만 들어 있음) — 할인 칸에 따로
+     disc : 요금표에 이미 들어 있는 인터넷 + TV 결합할인 [100M · 200M, 500M↑] · stb : 기본 셋탑 월요금 · add : 추가 TV 셋탑 월요금 */
+  var BILL_DT = {
+    kt: { disc: [0, 5500], stb: 5500, add: { '지니2A': 4400, '지니A2 (케어형)': 5500, '지니A2 (단독형)': 7700, '지니4': 6600 } },
+    sk: { disc: [4400, 7700], stb: 4400, multi: { '스마트3': 2200, '애플': 2200 }, add: { '스마트3': 4400, '애플': 6600, 'AI5 (케어형)': 3850, 'AI5 (임대형)': 7700, '사운드맥스': 8800 } },
+    lg: { disc: [0, 5500], stb: 4400, multi: { 'UHD3': 2200 }, add: { 'UHD3': 4400, 'UHD4': 4400 } }
+  };
+  function stbKind(n){ return /^(AI5|UHD5)\s*\(?케어/.test(n) ? '셋탑 케어서비스' : /애플/.test(n) ? '셋탑 할부금' : '셋탑 임대료'; }
+  function billDetail(c){
+    var K = BILL_DT[isSK(S.carrier) ? 'sk' : S.carrier], r = c.row; if (!K || !r || r.tvOnly) return null;
+    var P0 = D.wired[S.carrier].products[0].rows, find = function(tv){ return P0.filter(function(x){ return x.speed === r.speed && x.tv === tv; })[0]; };
+    var g = find(r.tv), solo = find(SOLO); if (!g || !solo) return null;
+    var isTv = r.tv !== SOLO, giga = mbps(r.speed) >= 500, net = [], tv = [], add = [], etc = [], dis = [], W7 = wifi7On(S);
+    var R = function(l, s, a){ return { k: 'row', l: l, s: s || '', a: a, disc: a < 0 }; };
+    /* 인터넷 · WiFi */
+    var gap = S.wifi && g.wifi != null ? g.wifi - g.base : 0, wAmt = gap + (W7 && !W7.lg ? W7.add : 0);
+    net.push(R('인터넷 ' + r.speed, g.wifi == null ? (W7 ? 'WiFi 7 제공' : 'WiFi 기본제공') : !S.wifi ? 'WiFi 미포함' : wAmt ? '' : 'WiFi 무료 제공', solo.base));
+    if (wAmt) net.push(R(W7 ? W7.name : 'WiFi', '', wAmt));
+    /* TV · 셋탑 */
+    if (isTv){
+      var bd = K.disc[giga ? 1 : 0], o = stbOpts(S)[S.stb] || stbOpts(S)[0], nm = stbName(S), tvAmt = g.base - solo.base - K.stb + bd;
+      if (!o || tvAmt <= 0) return null;
+      tv.push(R('TV ' + r.tv, '', tvAmt)); var ap = /애플/.test(nm) ? 2200 : 0;                                                       /* 애플 : 표준 6,600 − 프로모션 2,200 */
+      tv.push(R(stbKind(nm), nm, K.stb + stbAmount(S) + ap));
+      if (bd) dis.push(R('인터넷 + TV 결합할인', '', -bd));
+      if (ap) dis.push(R('애플셋탑 프로모션 할인', '메인 TV', -ap));
+      var ad = addTvs(S);
+      ad.forEach(function(x, i){
+        var m = /\((UHD\d)\)/.exec(x[0]), sn = S.carrier === 'lg' ? (m ? m[1] : '') : (x[2] || (isSK(S.carrier) ? '스마트3' : '')), rent = K.add[sn], md = (K.multi && K.multi[sn]) || 0, no = ad.length > 1 ? ' ' + (i + 1) : '';
+        if (rent == null || x[1] + md <= rent){ add.push(R('추가 TV' + no, x[0], x[1])); return; }                 /* 나눌 수 없는 추가 TV (LG 100M 추단) */
+        add.push(R('추가 TV' + no + ' ' + x[0].split(' · ')[0].replace(/\s*\(UHD\d\)/, ''), isSK(S.carrier) ? '추가 TV 50% 할인된 금액' : '', x[1] + md - rent));
+        add.push(R('추가 ' + stbKind(sn) + no, sn, rent));
+        if (md) dis.push(R(sn === '애플' ? '애플셋탑 프로모션 할인' : sn === 'UHD3' ? '추가 셋탑 할인' : '다셋탑 50% 할인', '추가 TV' + no + ' ' + sn + ' 셋탑', -md));
+      });
+    }
+    c.items.forEach(function(it){
+      if (it.kind === 'base' || it.label === '셋탑 변경' || /^TV 추가/.test(it.label) || (W7 && !W7.lg && it.label === W7.name)) return;
+      (it.kind === 'disc' || it.amt < 0 ? dis : /^인터넷 요금제/.test(it.label) ? net : etc).push(R(it.label, it.sub, it.amt));
+    });
+    var sum = function(a){ return a.reduce(function(x, y){ return x + y.a; }, 0); }, up = net.concat(tv, add, etc), out = [];
+    if (Math.round(sum(up) + sum(dis)) !== Math.round(c.wired)) return null;
+    [['인터넷', net], ['TV', tv], ['추가 TV', add], ['추가 상품', etc]].forEach(function(x){ if (x[1].length){ out.push({ k: 'sec', l: x[0] }); out = out.concat(x[1]); } });
+    if (dis.length){ out.push({ k: 'tot', l: '요금 합계', a: sum(up) }, { k: 'sec', l: '할인' }); out = out.concat(dis); if (dis.length > 1) out.push({ k: 'tot', l: '총 할인', a: sum(dis), disc: true }); }
+    return out;
+  }
   function billModel(c){
     var M = { cr: S.carrier, crn: NAMES[S.carrier], t: NAMES[S.carrier] + ' ' + c.wl.replace(/·/g, ' · '),
               m: (c.bundle && c.bundle !== 'none' && c.bLabel ? c.bLabel + ' · ' : '') + '3년 약정 기준 · 부가세 포함',
               rows: [], total: c.total, sum: c.n ? [{ l: c.wl.replace(/·/g, ' · '), a: c.wired }, { l: '휴대폰 ' + c.n + '회선', a: c.mobile, plus: true }] : null, saves: [], once: [] };
-    M.rows.push({ k: 'sec', l: c.wl.replace(/·/g, ' · ') });
-    c.items.forEach(function(it){ M.rows.push({ k: 'row', l: it.label, s: it.sub || '', a: it.amt, disc: it.kind === 'disc' || it.amt < 0, add: it.kind === 'add' }); });
+    var DT = billDetail(c); if (DT) M.rows = DT; else M.rows.push({ k: 'sec', l: c.wl.replace(/·/g, ' · ') });
+    if (!DT) c.items.forEach(function(it){ M.rows.push({ k: 'row', l: it.label, s: it.sub || '', a: it.amt, disc: it.kind === 'disc' || it.amt < 0, add: it.kind === 'add' }); });
     M.rows.push({ k: 'sub', l: c.wl.replace(/·/g, ' · ') + ' 월 요금', a: c.wired });
     if (c.n){
       M.rows.push({ k: 'sec', l: '휴대폰 ' + c.n + '회선' });
@@ -2770,6 +2820,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
     M.rows.forEach(function(r){
       if (r.k === 'sec') h += '<div class="bl-sec">' + esc(r.l) + '</div>';
       else if (r.k === 'sub') h += '<div class="bl-sub"><span>' + esc(r.l) + '</span><b>' + won(r.a) + '</b></div>';
+      else if (r.k === 'tot') h += '<div class="bl-tot' + (r.disc ? ' disc' : '') + '"><span>' + esc(r.l) + '</span><b>' + blAmt(r) + '</b></div>';
       else if (r.k === 'note') h += '<div class="bl-note">' + esc(r.l) + '</div>';
       else h += '<div class="bl-row' + (r.disc ? ' disc' : '') + '"><div class="bl-l">' + esc(r.l) + (r.tag ? ' <span class="cr-data">' + esc(r.tag) + '</span>' : '') + (r.s ? '<small>' + esc(r.s) + '</small>' : '') + '</div><div class="bl-a">' + blAmt(r) + '</div></div>';
     });
@@ -2801,6 +2852,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
       M.rows.forEach(function(r){
         if (r.k === 'sec'){ y += y > 110 ? 30 : 18; text(r.l, P, y, 12, 800, '#1E4C8F'); y += 6; return; }
         if (r.k === 'note'){ var nl = wrap(r.l, 11.5, 500, W - P * 2); nl.forEach(function(s){ y += 16; text(s, P, y, 11.5, 500, '#6B7A8C'); }); y += 4; return; }
+        if (r.k === 'tot'){ y += 10; ctx.fillStyle = '#D5DEEA'; ctx.fillRect(P, y, W - P * 2, 1); y += 20; text(r.l, P, y, 13.5, 700, '#3A4A5E'); text(blAmt(r), W - P, y, 14, 800, r.disc ? '#D9381E' : '#1A2433', 'right'); y += 2; return; }
         if (r.k === 'sub'){ y += 10; ctx.fillStyle = '#E8F0FA'; ctx.fillRect(0, y, W, 42); ctx.fillStyle = '#1E4C8F'; ctx.fillRect(0, y, 5, 42); ctx.fillStyle = '#C9D8EA'; ctx.fillRect(0, y, W, 1); ctx.fillRect(0, y + 41, W, 1); text(r.l, P, y + 27, 15, 800, '#102A4C'); text(won(r.a), W - P, y + 28, 17, 800, '#102A4C', 'right'); y += 46; return; }
         var ll = wrap(r.l + (r.tag ? ' (' + r.tag + ')' : ''), 14, 600, W - P * 2 - AW - 8); y += 22;
         ll.forEach(function(s, i){ if (i) y += 19; text(s, P, y, 14, 600, '#1A2433'); });
