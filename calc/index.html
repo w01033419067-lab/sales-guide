@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<script>window.CX_BUILD = "6e284acf740f";</script>
+<script>window.CX_BUILD = "132189c688f9";</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>웨이브넷 요금계산기</title>
@@ -1339,9 +1339,29 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
 #p7 .bl-sub { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 10px -18px 6px; padding: 11px 18px 11px 15px; background: #E8F0FA; border-top: 1px solid #C9D8EA; border-bottom: 1px solid #C9D8EA; border-left: 5px solid #1E4C8F; font-size: 15px; font-weight: 800; color: #102A4C; }
 #p7 .bl-sub b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #p7 .bl-body > .bl-sub:last-child { margin-bottom: 0; }
+#p7 .bl-row small.bl-red, #p7 .bl-note .bl-red { color: #D9381E; font-size: 12.5px; font-weight: 700; }
 #p7 .bl-tot { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 8px 0 2px; border-top: 1px solid #D5DEEA; font-size: 13.5px; font-weight: 700; color: #3A4A5E; }
 #p7 .bl-tot b { font-size: 14px; font-weight: 800; color: #1A2433; font-variant-numeric: tabular-nums; }
 #p7 .bl-tot.disc b { color: #D9381E; }
+/* bill-tight */
+#p7 .cr-bill .bl-top { padding: 13px 18px 11px; }
+#p7 .cr-bill .bl-body { padding: 0 18px 5px; }
+#p7 .cr-bill .bl-sec { margin: 9px 0 0; }
+#p7 .cr-bill .bl-row { padding: 3px 0; line-height: 1.4; }
+#p7 .cr-bill .bl-row small { margin-top: 0; line-height: 1.4; }
+#p7 .cr-bill .bl-row.bl-ph { padding: 6px 0; }
+#p7 .cr-bill .bl-row.bl-ph small { margin-top: 3px; line-height: 1.45; }
+#p7 .cr-bill .bl-row.bl-ph + .bl-row.bl-ph { margin-top: 3px; padding-top: 9px; border-top: 1px dashed #DCE4EE; }
+#p7 .cr-bill .bl-note { padding: 7px 0 4px; }
+#p7 .cr-bill .bl-tot { margin-top: 4px; padding: 6px 0 1px; }
+#p7 .cr-bill .bl-sub { margin-top: 7px; margin-bottom: 4px; padding-top: 8px; padding-bottom: 8px; }
+#p7 .cr-bill .bl-body > .bl-sub:last-child { margin-bottom: 0; }
+#p7 .cr-bill .bl-cut { margin-top: 5px; }
+#p7 .cr-bill .bl-sum { margin-top: 10px; padding: 3px 14px; }
+#p7 .cr-bill .bl-srow { padding: 5px 0; }
+#p7 .cr-bill .bl-total { padding: 11px 18px 13px; }
+#p7 .cr-bill .bl-once { padding: 8px 18px 9px; }
+#p7 .cr-bill .bl-orow { padding: 2px 0; }
 #p7 .bl-sum { margin: 14px 18px 0; padding: 6px 14px; background: #F1F5FA; border-radius: 10px; }
 #p7 .bl-srow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; font-size: 15px; font-weight: 700; color: #2A3A52; }
 #p7 .bl-srow + .bl-srow { border-top: 1px solid #DCE5F0; }
@@ -1526,7 +1546,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
 <div class="cf-block"><div class="cf-h">⑥ 결합 할인 <small>누르면 적용 · 금액은 월 합계</small></div><div class="chips" data-f="bundle"></div><div class="cf-row" data-b="rep" hidden style="margin-top:8px;"><label class="lbl" for="calcRep">대표회선</label><select class="calc-sel" id="calcRep"></select></div><div class="cf-row" data-b="pfbase" hidden style="margin-top:8px;"><label class="lbl" for="calcPfBase">베이스 할인</label><select class="calc-sel" id="calcPfBase"></select></div><div class="cf-row" data-b="split" hidden style="margin-top:8px;"><label class="lbl" for="calcSplit">할인 나누기</label><select class="calc-sel" id="calcSplit"></select></div><div class="cf-sub" data-ttgb hidden style="margin-top:8px;"><div class="cf-subh">베이스회선 그룹 <small>따.가.결</small></div><div class="cf-row ttgb-tot" style="flex-wrap:wrap;gap:6px 8px;"><label class="lbl" for="calcTtgN">베이스회선 휴대폰</label><input class="calc-num" id="calcTtgN" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="회선" style="flex:0 0 4.5em;width:4.5em;"/><span style="font-size:12.5px;color:#4E5968;">회선 · 월정액 합계</span><input class="calc-num" id="calcTtgSum" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="예: 150,000" style="flex:1 1 8em;min-width:7em;"/><span style="font-size:12.5px;color:#4E5968;">원</span></div><div class="chips" data-f="ttgrep"></div><div class="cf-note" data-n="ttgb"></div></div><div class="cf-note" data-n="bundle"></div><div class="cf-note" data-n="join"></div></div>
 <div class="cf-block"><div class="cf-h">⑦ 현재 요금 · 사은품</div>
 <div class="cf-row"><label class="lbl" for="calcCur">현재 요금</label><input class="calc-num" id="calcCur" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="월 납부액 (선택)"/><span style="font-size:11.5px;color:#6B7C8F;">고객이 지금 내는 인터넷·TV·휴대폰 월 합계</span></div>
-<div class="cf-row gift-w"><label class="lbl" for="calcGift">[유선] 사은품</label><input class="calc-num" id="calcGift" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="예: 45"/><span class="gift-unit">만원</span></div><div class="cf-row gift-u" data-b="giftu" hidden><label class="lbl" for="calcGiftU">[유심(무선)] 사은품</label><input class="calc-num" id="calcGiftU" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="예: 20"/><span class="gift-unit">만원</span></div><div class="cf-note">숫자만 입력 · 입력하면 고객 안내 문구 맨 아랫줄에 「■ 사은품 : ○○만원」이 들어가고, 비워두면 빠집니다.<span data-n="giftu" hidden><br><b style="color:#0E7A4F;">[유심(무선)] 사은품</b>은 ⑤에서 <b>유심 신규</b> 회선을 추가했을 때만 보이고, 「유선 접수양식 작성 →」을 누르면 같은 통신사 유심 양식의 사은품 칸에 들어갑니다.</span></div>
+<div class="cf-row gift-w"><label class="lbl" for="calcGift">[유선] 사은품</label><input class="calc-num" id="calcGift" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="예: 45"/><span class="gift-unit">만원</span></div><div class="cf-row gift-u" data-b="giftu" hidden><label class="lbl" for="calcGiftU">[유심(무선)] 사은품</label><input class="calc-num" id="calcGiftU" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="예: 20"/><span class="gift-unit">만원</span></div><div class="cf-note">숫자만 입력 · 입력하면 고객 안내 문구에 「★ 사은품 : ○○만원」이 들어가고, 비워두면 빠집니다.<span data-n="giftu" hidden><br><b style="color:#0E7A4F;">[유심(무선)] 사은품</b>은 ⑤에서 <b>유심 신규</b> 회선을 추가했을 때만 보이고, 「유선 접수양식 작성 →」을 누르면 같은 통신사 유심 양식의 사은품 칸에 들어갑니다.</span></div>
 <script id="wgCalcFold">
 /* ④ 추가 상품 : 처음엔 접힘 · 머리를 누르면 펼침 / 접힘 · 접혀 있어도 고른 것은 머리에 요약 · 들어 있는 칸이 모두 숨으면 카드도 숨김 · 새 상담이면 다시 접힘 */
 (function(){
@@ -2792,14 +2812,15 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
     if (!DT) c.items.forEach(function(it){ M.rows.push({ k: 'row', l: it.label, s: it.sub || '', a: it.amt, disc: it.kind === 'disc' || it.amt < 0, add: it.kind === 'add' }); });
     M.rows.push({ k: 'sub', l: c.wl.replace(/·/g, ' · ') + ' 월 요금', a: c.wired });
     if (c.n){
+      var bn = String(c.bLabel || '결합').replace(/^(KT|SKT|SKB|SK|LG)\s+/, '');                 /* 결합 이름 (프리미엄 싱글결합 · 요즘가족 결합 …) */
       M.rows.push({ k: 'sec', l: '휴대폰 ' + c.n + '회선' });
       c.lines.forEach(function(l){
         M.rows.push({ k: 'row', l: l.no + '회선 · ' + l.name, tag: l.isNew ? fmtData(l.data) : '',
-          s: (l.isNew ? '월정액 ' : '현재 요금 ') + won(l.list) + (l.sel ? ' − 선택약정 ' + won(l.sel) : '') + (l.disc ? ' − 결합 ' + won(l.disc) + (l.tag ? ' (' + l.tag + ')' : '') : (l.tag ? ' · ' + l.tag + ' → 할인 0원' : '')),
+          s: (l.isNew ? '월정액 ' : '현재 요금 ') + won(l.list) + (l.sel ? ' − 선택약정 ' + won(l.sel) : '') + (!l.disc && l.tag ? ' · ' + l.tag + ' → 할인 0원' : ''), ph: 1, sd: l.disc ? bn + ' 할인 −' + won(l.disc) + (l.tag && bn.indexOf(l.tag) < 0 ? ' (' + l.tag + ')' : '') : '',
           a: l.pay });
       });
       if (c.phoneTotalDisc) M.rows.push({ k: 'row', l: '결합 할인 (휴대폰)', s: c.bLabel || '', a: -c.phoneTotalDisc, disc: true });
-      else { var ld = c.lines.reduce(function(a, l){ return a + l.disc; }, 0); if (ld) M.rows.push({ k: 'note', l: '휴대폰 결합 할인 ' + won(ld) + ' — 위 회선 요금에 이미 반영' }); }
+      else { var ld = c.lines.reduce(function(a, l){ return a + l.disc; }, 0); if (c.lines.filter(function(l){ return l.disc; }).length > 1) M.rows.push({ k: 'note', red: bn + ' 할인 합계 −' + won(ld), l: ' (위 회선 요금에 반영됨)' }); }
       c.lines.forEach(function(l){ if (l.wfAmt) M.rows.push({ k: 'row', l: '복지할인 (' + l.no + '회선)', s: WF_NAME[l.wf] + (l.wfChk ? ' · 고객센터 확인 필요' : ''), a: -l.wfAmt, disc: true }); });
       M.rows.push({ k: 'sub', l: '휴대폰 월 요금', a: c.mobile });
     }
@@ -2821,8 +2842,8 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
       if (r.k === 'sec') h += '<div class="bl-sec">' + esc(r.l) + '</div>';
       else if (r.k === 'sub') h += '<div class="bl-sub"><span>' + esc(r.l) + '</span><b>' + won(r.a) + '</b></div>';
       else if (r.k === 'tot') h += '<div class="bl-tot' + (r.disc ? ' disc' : '') + '"><span>' + esc(r.l) + '</span><b>' + blAmt(r) + '</b></div>';
-      else if (r.k === 'note') h += '<div class="bl-note">' + esc(r.l) + '</div>';
-      else h += '<div class="bl-row' + (r.disc ? ' disc' : '') + '"><div class="bl-l">' + esc(r.l) + (r.tag ? ' <span class="cr-data">' + esc(r.tag) + '</span>' : '') + (r.s ? '<small>' + esc(r.s) + '</small>' : '') + '</div><div class="bl-a">' + blAmt(r) + '</div></div>';
+      else if (r.k === 'note') h += '<div class="bl-note">' + (r.red ? '<b class="bl-red">' + esc(r.red) + '</b>' : '') + esc(r.l) + '</div>';
+      else h += '<div class="bl-row' + (r.disc ? ' disc' : '') + (r.ph ? ' bl-ph' : '') + '"><div class="bl-l">' + esc(r.l) + (r.tag ? ' <span class="cr-data">' + esc(r.tag) + '</span>' : '') + (r.s ? '<small>' + esc(r.s) + '</small>' : '') + (r.sd ? '<small class="bl-red">' + esc(r.sd) + '</small>' : '') + '</div><div class="bl-a">' + blAmt(r) + '</div></div>';
     });
     h += '</div><div class="bl-cut" aria-hidden="true"></div>';
     if (M.sum) h += '<div class="bl-sum">' + M.sum.map(function(x){ return '<div class="bl-srow"><span>' + esc(x.l) + '</span><b>' + (x.plus ? '+ ' : '') + won(x.a) + '</b></div>'; }).join('') + '</div>';
@@ -2849,23 +2870,25 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
       text(M.m, P, 78, 12, 500, '#CFE0F4');
       font(12, 800); var bw = ctx.measureText(M.crn).width + 18; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(W - P - bw, 16, bw, 24, 6) : ctx.rect(W - P - bw, 16, bw, 24); ctx.fill(); text(M.crn, W - P - bw / 2, 33, 12, 800, '#14213D', 'center');
       y = 104;
-      M.rows.forEach(function(r){
-        if (r.k === 'sec'){ y += y > 110 ? 30 : 18; text(r.l, P, y, 12, 800, '#1E4C8F'); y += 6; return; }
+      M.rows.forEach(function(r, ri){ var r0 = M.rows[ri - 1];
+        if (r.k === 'sec'){ y += y > 110 ? 28 : 18; text(r.l, P, y, 12, 800, '#1E4C8F'); y += 6; return; }
+        if (r.k === 'note' && r.red){ y += 25; text(r.red, P, y, 12.5, 700, '#D9381E'); var rw = ctx.measureText(r.red).width; text(r.l, P + rw, y, 11.5, 500, '#6B7A8C'); y += 4; return; }
         if (r.k === 'note'){ var nl = wrap(r.l, 11.5, 500, W - P * 2); nl.forEach(function(s){ y += 16; text(s, P, y, 11.5, 500, '#6B7A8C'); }); y += 4; return; }
         if (r.k === 'tot'){ y += 10; ctx.fillStyle = '#D5DEEA'; ctx.fillRect(P, y, W - P * 2, 1); y += 20; text(r.l, P, y, 13.5, 700, '#3A4A5E'); text(blAmt(r), W - P, y, 14, 800, r.disc ? '#D9381E' : '#1A2433', 'right'); y += 2; return; }
-        if (r.k === 'sub'){ y += 10; ctx.fillStyle = '#E8F0FA'; ctx.fillRect(0, y, W, 42); ctx.fillStyle = '#1E4C8F'; ctx.fillRect(0, y, 5, 42); ctx.fillStyle = '#C9D8EA'; ctx.fillRect(0, y, W, 1); ctx.fillRect(0, y + 41, W, 1); text(r.l, P, y + 27, 15, 800, '#102A4C'); text(won(r.a), W - P, y + 28, 17, 800, '#102A4C', 'right'); y += 46; return; }
-        var ll = wrap(r.l + (r.tag ? ' (' + r.tag + ')' : ''), 14, 600, W - P * 2 - AW - 8); y += 22;
+        if (r.k === 'sub'){ y += 12; ctx.fillStyle = '#E8F0FA'; ctx.fillRect(0, y, W, 38); ctx.fillStyle = '#1E4C8F'; ctx.fillRect(0, y, 5, 38); ctx.fillStyle = '#C9D8EA'; ctx.fillRect(0, y, W, 1); ctx.fillRect(0, y + 37, W, 1); text(r.l, P, y + 25, 15, 800, '#102A4C'); text(won(r.a), W - P, y + 26, 17, 800, '#102A4C', 'right'); y += 41; return; }
+        var ll = wrap(r.l + (r.tag ? ' (' + r.tag + ')' : ''), 14, 600, W - P * 2 - AW - 8); if (r.ph && r0 && r0.ph){ y += 9; ctx.strokeStyle = '#DCE4EE'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(P, y); ctx.lineTo(W - P, y); ctx.stroke(); ctx.setLineDash([]); y += 3; } y += 23;
         ll.forEach(function(s, i){ if (i) y += 19; text(s, P, y, 14, 600, '#1A2433'); });
         text(blAmt(r), W - P, y - (ll.length - 1) * 19, 14, 700, r.disc ? '#D9381E' : '#1A2433', 'right');
-        if (r.s) wrap(r.s, 11.5, 500, W - P * 2 - AW - 8).forEach(function(s){ y += 16; text(s, P, y, 11.5, 500, '#6B7A8C'); });
+        if (r.s) wrap(r.s, 11.5, 500, W - P * 2 - AW - 8).forEach(function(s){ y += r.ph ? 19 : 16; text(s, P, y, 11.5, 500, '#6B7A8C'); });
+        if (r.sd) wrap(r.sd, 12.5, 700, W - P * 2 - AW - 8).forEach(function(s){ y += 20; text(s, P, y, 12.5, 700, '#D9381E'); });
         y += 2;
       });
-      y += 16; ctx.strokeStyle = '#C9D3E0'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(P, y); ctx.lineTo(W - P, y); ctx.stroke(); ctx.setLineDash([]);
-      if (M.sum){ y += 16; var sh = M.sum.length * 32 + 12; ctx.fillStyle = '#F1F5FA'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(P, y, W - P * 2, sh, 10) : ctx.rect(P, y, W - P * 2, sh); ctx.fill();
-        M.sum.forEach(function(x, i){ var yy = y + 6 + i * 32 + 22; if (i){ ctx.fillStyle = '#DCE5F0'; ctx.fillRect(P + 14, y + 6 + i * 32, W - P * 2 - 28, 1); } text(x.l, P + 14, yy, 15, 700, '#2A3A52'); text((x.plus ? '+ ' : '') + won(x.a), W - P - 14, yy, 17, 800, '#102A4C', 'right'); });
+      y += 14; ctx.strokeStyle = '#C9D3E0'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(P, y); ctx.lineTo(W - P, y); ctx.stroke(); ctx.setLineDash([]);
+      if (M.sum){ y += 12; var sh = M.sum.length * 29 + 10; ctx.fillStyle = '#F1F5FA'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(P, y, W - P * 2, sh, 10) : ctx.rect(P, y, W - P * 2, sh); ctx.fill();
+        M.sum.forEach(function(x, i){ var yy = y + 5 + i * 29 + 20; if (i){ ctx.fillStyle = '#DCE5F0'; ctx.fillRect(P + 14, y + 5 + i * 29, W - P * 2 - 28, 1); } text(x.l, P + 14, yy, 15, 700, '#2A3A52'); text((x.plus ? '+ ' : '') + won(x.a), W - P - 14, yy, 17, 800, '#102A4C', 'right'); });
         y += sh; }
-      y += 40; text('매월 납부하실 금액', P, y - 6, 15, 800, '#14213D'); text(won(M.total), W - P, y + 4, 30, 800, '#14213D', 'right');
-      text('부가세 포함 · 3년 약정 기준', P, y + 13, 11.5, 500, '#6B7A8C'); y += 26;
+      y += 36; text('매월 납부하실 금액', P, y - 6, 15, 800, '#14213D'); text(won(M.total), W - P, y + 4, 30, 800, '#14213D', 'right');
+      text('부가세 포함 · 3년 약정 기준', P, y + 12, 11.5, 500, '#6B7A8C'); y += 20;
       M.saves.filter(function(x){ return x.good; }).forEach(function(x){ y += 8; ctx.fillStyle = '#EAF6EE'; ctx.fillRect(P, y, W - P * 2, 32); text(x.t, P + 12, y + 21, 13, 800, '#1E6B3A'); y += 32; });
       if (M.once.length){
         y += 14; var oy = y; var hh = 30 + M.once.reduce(function(a, o){ return a + 22 + wrap(o.s, 11.5, 500, W - P * 2 - AW).length * 16; }, 0);
@@ -3076,7 +3099,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
        + '<div class="cr-box"><div class="h">경품가이드 (단위: 만원)</div>' + (gifts.length ? gifts.map(function(g){ return (g.label ? g.label + ' : ' : '') + '하한 <b>' + man(g.lo) + '</b> ~ 상한 <b>' + man(g.hi) + '</b>'; }).join('<br>') : (S.carrier === 'soho' ? 'LG 소호는 경품가이드 없음' : '요금표에 경품가이드 없음')) + '</div>'
        + (c.notes.length ? '<div class="cr-box"><div class="h">참고</div>' + c.notes.map(esc).join('<br>') + '</div>' : '')
        + '</div>';
-    h += '<div class="cr-card cr-msg"><div class="cr-box"><div class="h">고객 안내 문구</div><textarea readonly spellcheck="false">' + esc(message(c)) + '</textarea><div class="cr-acts"><button type="button" class="cr-copy">안내 문구 복사</button>' + (wiredForm() ? '<button type="button" class="cr-form">유선 접수양식 작성 →</button>' : '') + '</div>'   /* 한 줄 좌우 */
+    h += '<div class="cr-card cr-msg"><div class="cr-box"><div class="h">고객 안내 문구 <small style="font-weight:600;color:#5F6E82;">청구서 이미지와 같이 보내세요</small></div><textarea readonly spellcheck="false">' + esc(message(c)) + '</textarea><div class="cr-acts"><button type="button" class="cr-copy">안내 문구 복사</button>' + (wiredForm() ? '<button type="button" class="cr-form">유선 접수양식 작성 →</button>' : '') + '</div>'   /* 한 줄 좌우 */
        + (wiredForm() ? '<div class="cr-form-tip">가입통신사 · 인터넷 · TV · 결합 · 월요금 · 설치비 · 현금사은품 · 기타요청사항을 6번 유선 접수양식에 채웁니다' + (USIM_TAB[S.carrier] ? ' · 유심 신규 회선이 있으면 요금제 · 결합종류를 유심 양식에도 채웁니다' : '') + '</div>' : '')
        + '</div></div>';
     h += '<div class="cr-warn">※ 결합 할인은 통신사 심사·가입 조건에 따라 달라질 수 있습니다. 최종 요금은 접수 전 통신사 기준으로 다시 확인하세요.</div>';
@@ -3132,83 +3155,40 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
     return { month: month, gift: gift, total: month * 36 + gift };
   }
   function message(c){
-    /* 카톡·문자로 보내는 견적서 — 짧은 줄 · 항목별 제목 · 합계 강조 (좁은 말풍선에서도 줄이 넘어가지 않게) */
-    var L = [], sum = function(a){ return a.reduce(function(x, y){ return x + y; }, 0); };
-    var bName = c.bLabel ? c.bLabel.replace(/^(KT|SK|LG) /, '') : '';
-    var dm = /^(.*?) \((WiFi [^)]+)\)$/.exec(c.desc), prod = dm ? dm[1] : c.desc;
-    L.push('[요금 안내]');
-    L.push(prod);
-    var sub = [dm ? dm[2] : '', bName].filter(Boolean).join(' · ');
-    if (sub) L.push(sub);
-    var pn = phoneName(S.carrier, c.bKey);
-    if (c.noPhone) L.push('※ ' + pn + ' 휴대폰과 결합할 때의 요금입니다');
-    L.push('');
-    /* 인터넷·TV */
-    L.push('■ ' + c.wl + '  월 ' + won(c.wired));
-    var adj = c.items.filter(function(it){ return it.kind !== 'base'; });
-    if (adj.length){
-      c.items.forEach(function(it){
-        var nm = it.kind === 'base' ? '기본요금' : /결합/.test(it.label) ? '결합 할인'
-               : /^TV 추가/.test(it.label) ? 'TV 추가(' + it.sub.split(' · ')[0] + (it.sub.split(' · ')[1] && !/^(지니A2 \(케어형\)|스마트3)/.test(it.sub.split(' · ')[1]) ? '·' + it.sub.split(' · ')[1].replace(/ 셋탑$/, '') : '') + ')'
-               : /셋탑/.test(it.label) ? it.sub.replace(/ \(올 요금제 할인 반영\)$/, '') : it.label;
-        L.push(' · ' + nm + ' ' + (it.kind === 'base' ? '' : it.amt < 0 ? '−' : '+') + won(Math.abs(it.amt)));
-      });
+    /* 12.22 : 상세 금액은 같이 보내는 청구서 이미지에 → 문구는 가입 상품 한 줄 · 월 요금 · 약정 · 사은품만 (청구서에 없는 결합 신청 · 조건 안내는 짧게 남김) */
+    var L = [], BAR = '━━━━━━━━━━━━';
+    var bName = c.bLabel ? c.bLabel.replace(/^(KT|SK|LG) /, '') : '', pn = phoneName(S.carrier, c.bKey);
+    /* 가입 상품 한 줄 : SKB 인터넷 1G + WiFi 7 + All(254ch)(AI5 케어형) + TV 추가(ALL · 스마트3) · 요즘가족 결합 */
+    var dm = /^(.*?) \((WiFi [^)]+)\)$/.exec(c.desc), prod = dm ? dm[1] : c.desc, wf = !dm || /미포함/.test(dm[2]) ? '' : /WiFi 7/.test(dm[2]) ? dm[2] : 'WiFi';
+    if (!c.row.tvOnly && !/인터넷/.test(prod)) prod = prod.replace(' ' + S.speed, ' 인터넷 ' + S.speed);
+    if (wf) prod = prod.indexOf(S.speed + ' + ') >= 0 ? prod.replace(S.speed + ' + ', S.speed + ' + ' + wf + ' + ') : prod + ' + ' + wf;
+    c.items.forEach(function(it){
+      if (it.kind !== 'add' || /^WiFi 7/.test(it.label) || /^(셋탑 변경|TV프리미엄 변경)$/.test(it.label)) return;
+      prod += ' + ' + (/^TV 추가/.test(it.label) ? 'TV 추가(' + it.sub.replace(/ 셋탑$/, '') + ')' : it.label.replace(/^인터넷 요금제 /, ''));
+    });
+    L.push('[요금 안내]'); L.push(prod + (bName ? ' · ' + bName : ''));
+    if (c.n){ var cnt = {}, ord = []; c.lines.forEach(function(l){ if (!cnt[l.name]){ cnt[l.name] = 0; ord.push(l.name); } cnt[l.name]++; });
+      L.push('휴대폰 : ' + ord.map(function(x){ return x + (cnt[x] > 1 ? ' ' + cnt[x] + '회선' : ''); }).join(' · ')); }
+    /* 월 요금 */
+    L.push(''); L.push('■ ' + c.wl.replace(/·/g, ' · ') + ' : 월 ' + won(c.wired));
+    if (c.n){ L.push('■ 휴대폰 ' + c.n + '회선 : 월 ' + won(c.mobile)); L.push('■ 월 합계 : ' + won(c.total)); }
+    if (c.noPhone) L.push('※ ' + pn + ' 휴대폰과 결합할 때의 요금 (휴대폰 요금 별도)');
+    L.push('※ 부가세 포함 · 상세 내역은 청구서 이미지 참고');
+    /* 약정 · 사은품 강조 */
+    var gU = giftU(), usimNew = c.lines.some(function(l){ return l.isNew; }), oldPh = c.lines.some(function(l){ return !l.isNew; });   /* 사은품은 입력했을 때만 */
+    L.push(''); L.push(BAR);
+    L.push('★ 약정 : ' + c.wl.replace(/·/g, ' · ') + ' 3년' + (S.carrier !== 'soho' && usimNew ? ' / 유심 1년' : ''));
+    if (S.gift || gU) L.push('★ 사은품 : ' + (gU ? [S.gift ? '유선 ' + S.gift + '만원' : '', '유심 ' + gU + '만원'].filter(Boolean).join(' / ') : S.gift + '만원'));
+    L.push(BAR);
+    /* 청구서에 없는 안내 — SKB : 우리는 대표자 1회선만 결합 진행 */
+    var X = [];
+    if (centerJoin(c)) X.push((S.carrier === 'lg' && usimNew && oldPh ? '기존 휴대폰 결합' : '결합') + ' : 개통 완료 후 고객센터에서 신청');
+    else if (S.carrier === 'skb'){
+      if (c.n >= 2) X.push('결합 : 대표자 1회선은 접수 시 진행 · 추가 가족 회선은 고객센터에 신청');
+      if (isFamilyProduct(S)) X.push('패밀리 결합 : 고객센터에 직접 신청');
     }
-    if (c.noPhone) L.push('   (' + pn + ' 휴대폰 1회선 이상 결합 조건)');
-    /* 휴대폰 : 회선별 (합계로 정해지는 결합 할인은 회선마다 똑같이 나눠 표시) */
-    if (c.n){
-      var share = c.lines.map(function(){ return 0; });
-      if (c.phoneTotalDisc){
-        share = shareByContribution(c.phoneTotalDisc, c.lines.map(function(){ return 1; })).map(function(x){ return x.amt; });
-        if (c.lines.some(function(l, i){ return share[i] > l.pay; })) share = null;     /* 나눌 수 없으면 합계 한 줄로 */
-      }
-      L.push('');
-      L.push('■ 휴대폰 ' + c.n + '회선  월 ' + won(c.mobile));
-      if (c.phoneTotalDisc && share) L.push(' (휴대폰 할인 ' + won(c.phoneTotalDisc) + ' ÷ ' + c.n + '회선)');
-      c.lines.forEach(function(l, i){
-        var d = l.disc + (share ? share[i] : 0), pay = l.pay - (share ? share[i] : 0) - (l.wfAmt || 0) - (l.wfCut || 0);
-        L.push(' ' + (i + 1) + ') ' + l.name + ' → ' + won(pay));
-        if (l.data) L.push('    ' + fmtData(l.data));
-        if (l.sel || d || l.wfAmt) L.push('    ' + n0(l.list) + (l.sel ? ' − 약정 ' + n0(l.sel) : '') + (d ? ' − 결합 ' + n0(d) : '') + (l.wfAmt ? ' − 복지 ' + n0(l.wfAmt) : ''));
-      });
-      if (c.phoneTotalDisc && !share) L.push(' · 결합 할인 −' + won(c.phoneTotalDisc));
-    }
-    /* 월 합계 */
-    var disc = c.bLabel ? -sum(c.items.filter(function(x){ return x.kind === 'disc' && /결합/.test(x.label); }).map(function(x){ return x.amt; }))
-             + sum(c.lines.map(function(l){ return l.disc; })) + c.phoneTotalDisc : 0;
-    L.push('');
-    L.push('━━━━━━━━━━━━');
-    L.push('★ 월 합계 : ' + won(c.total) + ' (부가세 포함)');
-    if (disc) L.push(' · 결합 할인 : 월 ' + won(disc) + (c.noPhone ? ' (' + c.wl + ')' : ''));
-    if (c.noPhone && c.bKey === 'skmvno'){ L.push(' · 휴대폰(알뜰폰) 요금은 포함되지 않음'); L.push(' · 알뜰폰 휴대폰 할인 없음'); }
-    else if (c.noPhone){ L.push(' · 휴대폰 요금은 포함되지 않음'); L.push(' · 휴대폰 결합 할인은 별도'); L.push('   (요금제·회선 수에 따라 다름)'); }
-    if (S.cur) L.push(' · 현재 요금 대비 : 월 ' + won(Math.abs(S.cur - c.total)) + (S.cur >= c.total ? ' 절감' : ' 증가'));
-    var b3m = benefit3(c);
-    if (b3m && b3m.total > 0){ L.push(' · 3년간 총 혜택 : ' + won(b3m.total)); L.push('   (' + (b3m.gift ? (b3m.month > 0 ? '월 절감 36개월 + 사은품' : '사은품 − 월 차액 36개월') : '월 절감 36개월') + ')'); }   /* 손해면 넣지 않음 */
-    L.push('━━━━━━━━━━━━');
-    /* 1회 청구 · 약정 · 사은품 */
-    var once = [];
-    if (c.install){
-      var f = c.install;
-      once.push(' · 설치비 ' + won(f.fee) + (f.other == null ? '' : f.other === f.fee ? ' (주말·야간 동일)' : ' (주말·야간 ' + won(f.other) + ')'));
-    }
-    if (c.usim) once.push(' · 유심비 ' + won(c.usim) + (c.usim / RULES.usimFee > 1 ? ' (' + won(RULES.usimFee) + '×' + (c.usim / RULES.usimFee) + '회선)' : ''));   /* 회선당 금액 × 회선 수 */
-    if (once.length){ L.push(''); L.push('■ 1회 청구'); once.forEach(function(x){ L.push(x); }); }
-    /* SKB : 우리는 대표자 1회선만 결합 진행 — 추가 가족 회선 · 패밀리 결합은 고객이 직접 신청 */
-    var usimNew = c.lines.some(function(l){ return l.isNew; }), oldPh = c.lines.some(function(l){ return !l.isNew; });
-    if (centerJoin(c)){
-      L.push(''); L.push('■ 결합 신청 안내');
-      L.push((S.carrier === 'lg' && usimNew && oldPh ? ' · 기존 휴대폰 회선 : ' : ' · ') + '개통 완료 후 고객센터에서 결합 신청');
-    } else if (S.carrier === 'skb' && (c.n >= 2 || isFamilyProduct(S))){
-      L.push(''); L.push('■ 결합 신청 안내');
-      if (c.n >= 2){ L.push(' · 대표자 휴대폰 1회선 : 접수 시 함께 진행'); L.push(' · 추가 가족 회선 : 고객센터에 직접 신청'); }
-      if (isFamilyProduct(S)) L.push(' · 패밀리 결합 : 고객센터에 직접 신청');
-    }
-    L.push('');
-    if (S.carrier === 'soho'){ L.push('■ 설치 일정'); L.push(' · 접수 후 실사 · 공사 진행'); L.push(' · 최소 1~2주 이상 소요'); L.push('   (긴급 일정 불가)'); L.push(''); }
-    L.push('■ 약정 : ' + c.wl + ' 3년' + (S.carrier !== 'soho' && c.lines.some(function(l){ return l.isNew; }) ? ' / 유심 1년' : ''));
-    var gU = giftU();                                          /* 입력하지 않으면 줄 자체를 뺌 · 유심 사은품도 있으면 「유선 45만원 / 유심 20만원」 */
-    if (S.gift || gU) L.push('■ 사은품 : ' + (gU ? [S.gift ? '유선 ' + S.gift + '만원' : '', '유심 ' + gU + '만원'].filter(Boolean).join(' / ') : S.gift + '만원'));
+    if (S.carrier === 'soho') X.push('설치 : 접수 후 실사 · 공사 진행 (최소 1~2주 이상 소요)');
+    if (X.length){ L.push(''); X.forEach(function(x){ L.push('※ ' + x); }); }
     return L.join('\n');
   }
 
