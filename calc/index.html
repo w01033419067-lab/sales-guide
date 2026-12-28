@@ -2,7 +2,7 @@
 
 <html lang="ko">
 <head>
-<script>window.CX_BUILD = "758bc77c341f";</script>
+<script>window.CX_BUILD = "73c61bec02e7";</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>웨이브넷 요금계산기</title>
@@ -1522,7 +1522,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
 </style>
 <div class="cf-block" data-card="base"><div class="cf-h">① 통신사 · 상품</div><div class="chips" data-f="carrier"></div>
 <div class="cf-sub" data-b="product"><div class="cf-subh">상품 구분</div><div class="chips" data-f="product"></div><div class="cf-note" data-n="product"></div><div class="cf-sub" data-ttgbase hidden><div class="cf-subh">베이스 인터넷 <small>따.가.결 · 휴대폰 할인 기준</small></div><div class="chips" data-f="ttgbase"></div><div class="cf-note" data-n="ttgbase"></div></div></div></div>
-<div class="cf-block" data-card="net"><div class="cf-h">② 인터넷 <small>속도 · WiFi</small></div><div class="cf-line"><span class="cf-lab">속도</span><div class="chips" data-f="speed"></div></div><div class="cf-wifi" data-b="wifi"><div class="cf-line"><span class="cf-lab">WiFi</span><div class="chips" data-f="wifi"></div></div><div class="cf-note" data-n="wifi"></div></div><div class="cf-sub" data-lgplan hidden><div class="cf-subh">인터넷 요금제 <small>LG · 고객 선택</small></div><div class="chips" data-f="lgplan"></div><div class="cf-note" data-n="lgplan"></div></div></div>
+<div class="cf-block" data-card="net"><div class="cf-h">② 인터넷 <small>속도 · WiFi</small></div><div class="cf-line"><span class="cf-lab">속도</span><div class="chips" data-f="speed"></div></div><div class="cf-wifi" data-b="wifi"><div class="cf-line"><span class="cf-lab">WiFi</span><div class="chips" data-f="wifi"></div></div><div class="cf-note" data-n="wifi"></div></div><div class="cf-wifi" data-b="ap2" hidden><div class="cf-line"><span class="cf-lab" style="line-height:1.25;padding-top:4px;">WiFi<br>추가</span><div class="chips" data-f="ap2"></div></div><div class="cf-note" data-n="ap2"></div></div><div class="cf-sub" data-lgplan hidden><div class="cf-subh">인터넷 요금제 <small>LG · 고객 선택</small></div><div class="chips" data-f="lgplan"></div><div class="cf-note" data-n="lgplan"></div></div></div>
 <div class="cf-block" data-card="tv"><style id="wgCouponCss">.cf-coupon{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.cf-coupon[hidden]{display:none}.coupon-btn{font-family:inherit;font-size:13px;font-weight:800;border:1.5px dashed #E0262F;color:#C4232F;background:#FFF5F5;border-radius:10px;padding:7px 12px;cursor:pointer}.coupon-btn.on{border-style:solid;background:#E0262F;color:#fff}.coupon-btn:disabled{opacity:.45;cursor:default}.coupon-hint{font-size:12px;color:#6B7684;font-weight:600}</style><div class="cf-h">③ TV</div><div class="chips" data-f="tv"></div><div class="cf-coupon" hidden><button type="button" class="coupon-btn">요금할인 쿠폰적용</button><span class="coupon-hint"></span></div>
 <div class="cf-sub" data-b="tvopt"><div class="cf-subh">TV 옵션 <small>셋탑 · TV 추가</small></div>
 <div class="cf-row"><label class="lbl" for="calcStb">메인TV 셋탑</label><select class="calc-sel" id="calcStb"></select></div>
@@ -1626,6 +1626,8 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
     /* WiFi 7 · 7D (고객 선택) — 「WiFi 포함」 요금 대비 추가 월요금
        KT WiFi 7D : 슬림(100M) · 베이직(500M) · 에센스(1G) 모두 +1,100 · SKT · SKB WiFi 7 : +1,100 (단독 · 번들 · 속도 구분 없음)
        LG : 인터넷 요금제 「프리미엄안심보상」을 고르면 기본 WiFi → WiFi 7 자동 (요금제 금액 외 추가 없음) */
+    /* WiFi 추가 (복수AP · 2대째 1대까지) — 월 추가 요금 · n 일반 / w7 WiFi 7 · need7 : 기본 WiFi 가 WiFi 7 일 때만 WiFi 7 추가 */
+    ap2: { kt: { n: ['일반 WiFi (AX)', 1100], w7: ['WiFi 7D', 2750] }, sk: { n: ['일반 WiFi', 2200], w7: ['WiFi 7', 2750], need7: true }, lg: { n: ['일반 WiFi', 2200] }, soho: { n: ['일반 WiFi', 3300] } },
     wifi7: { kt: { name: 'WiFi 7D', add: [1100, 1100, 1100] }, sk: { name: 'WiFi 7', add: [1100, 1100, 1100] }, lg: { name: 'WiFi 7', add: [0, 0, 0], plan: 'care' } },
     /* LG 인터넷 요금제 (고객 선택) — [키, 이름, 광랜(100M · 200M) 추가, 기가류(500M↑) 추가] · 2번 LG 요금표 「신청 가능 인터넷 요금제」 */
     lgPlan: [['basic', '와이파이 기본', 0, 0], ['safe', '프리미엄안심', 3300, 4400], ['care', '프리미엄안심보상', 5500, 6600]],
@@ -2050,6 +2052,9 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
     var m = mbps(s.speed); return { name: W.name, add: W.add[m >= 1000 ? 2 : m >= 500 ? 1 : 0], lg: !!W.plan }; }
   function wifi7On(s){ var W = wifi7Of(s); if (W && W.lg) return W;                         /* LG : 프리미엄안심보상이면 WiFi 7 자동 (지금 선택지가 WiFi 7 뿐) */
     return W && s.wifi7 && wifiOn(s, row(s)) ? W : null; }
+  /* WiFi 추가 (복수AP) : 기본 WiFi 가 있을 때만 */
+  function ap2Of(s){ var r = row(s), A = RULES.ap2[/^sk[tb]?$/.test(s.carrier) ? 'sk' : s.carrier]; return !A || !r || r.tvOnly || !(s.carrier === 'lg' || s.carrier === 'soho' || wifiOn(s, r)) ? null : A; }
+  function ap2On(s){ var A = ap2Of(s), o = A && s.ap2 ? A[s.ap2] : null; return o && !(s.ap2 === 'w7' && A.need7 && !wifi7On(s)) ? o : null; }
   function ampOf(s){ var r = row(s); if (!r || r.tvOnly) return null; return RULES.amp[/^sk[tb]?$/.test(s.carrier) ? 'sk' : s.carrier] || null; }   /* WiFi 증폭기 (KT 버디(Buddy) · SK 윙즈(Wings)) */
   function stbOpts(s){ var r = row(s); if (s.carrier === 'sky' && r && r.tvOnly) return [];   /* SKYLIFE TV 단독 : 셋탑 선택 없음 (TV 추가는 ALL만) */
     if (s.carrier === 'sky' && r && /^ALL/.test(r.tv)) return RULES.skyAllStb;   /* SKYLIFE TV ALL : 안드로이드5 셋탑 (선택 없음) */
@@ -2128,6 +2133,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
     var TEL = telOf(s), tels = telPicks(s), tel = tels[0] || null, telN = tels.reduce(function(a, t){ return a + t[3]; }, 0);
     tels.forEach(function(t){ items.push({ label: '전화 ' + t[0] + (t[3] > 1 ? ' ' + t[3] + '대' : ''), sub: { il: '일반전화', in: '인터넷전화', ai: 'AI전화' }[t[2]] + ' · 월요금' + (t[3] > 1 ? ' ' + won(t[1]) + ' × ' + t[3] + '대' : ''), amt: t[1] * t[3], kind: 'add', form: '전화 : ' + t[0] + (t[3] > 1 ? ' ' + t[3] + '대' : '') }); });
     if (tels.length && TEL.disc && mbps(s.speed) >= TEL.disc.mbps && tels.some(function(t){ return TEL.disc.kinds.indexOf(t[2]) >= 0; })) items.push({ label: '전화 할인 (500M↑)', sub: '500M 이상 인터넷 + 일반전화 · 인터넷전화' + (telN > 1 ? ' (대수와 상관없이 한 번)' : ''), amt: -TEL.disc.amt, kind: 'disc' });
+    var A2 = ap2On(s); if (A2) items.push({ label: 'WiFi 추가 1대' + (s.ap2 === 'w7' ? ' (' + A2[0] + ')' : ''), sub: (s.ap2 === 'w7' ? '' : A2[0] + ' · ') + '모두 2대', amt: A2[1], kind: 'add', form: 'WiFi 추가 1대(' + A2[0].replace(' (AX)', ' AX') + ')' });   /* 복수AP · 접수양식 기타요청사항에도 */
     var AMP = ampOf(s); if (AMP && s.amp && AMP.price[s.amp - 1]) items.push({ label: 'WiFi 증폭기 ' + s.amp + '대', sub: AMP.name + (s.amp > 1 && AMP.note ? ' · 2대 할인' : ''), amt: AMP.price[s.amp - 1], kind: 'add', form: AMP.short + ' ' + s.amp + '대' });   /* 고객 선택 · 접수양식 신청상품에도 */
     if (s.carrier === 'sky' && s.skyTotal && !s.safe && !r.tvOnly) items.push({ label: '토탈케어상품', sub: 'SKYLIFE 인터넷 토탈케어상품', amt: 2200, kind: 'add', form: '토탈케어상품' });   /* 고객 선택 · 접수양식 신청상품에도 */
     if (s.carrier === 'sky' && s.safe && !r.tvOnly) items.push({ label: '안심요금제', sub: 'SKYLIFE 인터넷 안심요금제', amt: 1100, kind: 'add', form: '안심요금제' });   /* 고객 선택 · 접수양식 신청상품에도 */
@@ -2439,8 +2445,8 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
 
   /* ── 상태 ─────────────────────────────────────────────── */
   var S = { pk: 0, stbv: 3, carrier: 'kt', ttgBase: '500M', ttgRep: 'base', ttgN: null, ttgSum: null, product: 0, speed: '', tv: '', wifi: true, stb: 0, tvAdd: 0, tvAdd2: 0, tvAdd3: 0, tvAdd4: 0, lines: [], bundle: 'none', rep: 0, pfBase: 'auto', splitTotal: 'eq', splitPf: 'ctb', day: 'wd', cur: null, gift: null, giftU: null, coupon: false,
-            cctv: 1, phAdd: '', phN: 1, optLte: false, optCare: false, optPkg: false, safe: false, skyTotal: false, amp: 0, tel: 0, telIl: 0, telIn: 0, telAi: 0, wifi7: false, lgPlan: 'basic' };      /* LG 소호 추가 · 옵션 · SKYLIFE 안심요금제 · WiFi 증폭기 · WiFi 7 (7D) · LG 인터넷 요금제 */
-  function resetSoho(){ S.cctv = 1; S.phAdd = ''; S.phN = 1; S.optLte = false; S.optCare = false; S.optPkg = false; S.safe = false; S.skyTotal = false; S.amp = 0; S.tel = 0; S.telIl = 0; S.telIn = 0; S.telAi = 0; }
+            cctv: 1, phAdd: '', phN: 1, optLte: false, optCare: false, optPkg: false, safe: false, skyTotal: false, ap2: '', amp: 0, tel: 0, telIl: 0, telIn: 0, telAi: 0, wifi7: false, lgPlan: 'basic' };      /* LG 소호 추가 · 옵션 · SKYLIFE 안심요금제 · WiFi 증폭기 · WiFi 7 (7D) · LG 인터넷 요금제 */
+  function resetSoho(){ S.cctv = 1; S.phAdd = ''; S.phN = 1; S.optLte = false; S.optCare = false; S.optPkg = false; S.safe = false; S.skyTotal = false; S.ap2 = ''; S.amp = 0; S.tel = 0; S.telIl = 0; S.telIn = 0; S.telAi = 0; }
   function resetBundleOpts(){ S.rep = 0; S.pfBase = 'auto'; S.splitTotal = 'eq'; S.splitPf = 'ctb'; }
   /* 상담 값을 입력했는지 — 휴대폰 회선 · 현재 요금 · 사은품 중 하나라도 있으면 입력한 것으로 봄 */
   var GIFTU_CARRIERS = ['kt', 'skt', 'skb', 'lg'];
@@ -2450,7 +2456,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
   /* 통신사 바꾸기 — 통신사마다 고른 내용을 기억해 두고, 다시 오면 그대로 (통신사끼리 비교)
      처음 가는 통신사는 속도 · TV · WiFi 만 이어받고 휴대폰 회선 · 결합은 비어 있는 상태로 (회선은 그 통신사 요금제로 새로 추가)
      현재 요금 · 사은품은 통신사와 상관없이 그대로 · 「새 상담 시작」을 누르면 모두 지움 */
-  var MEMO = {}, KEEP = ['product', 'speed', 'tv', 'wifi', 'stb', 'tvAdd', 'tvAdd2', 'tvAdd3', 'tvAdd4', 'lines', 'bundle', 'rep', 'pfBase', 'splitTotal', 'splitPf', 'cctv', 'phAdd', 'phN', 'optLte', 'optCare', 'optPkg', 'safe', 'skyTotal', 'amp', 'tel', 'telIl', 'telIn', 'telAi', 'wifi7', 'lgPlan'];
+  var MEMO = {}, KEEP = ['product', 'speed', 'tv', 'wifi', 'stb', 'tvAdd', 'tvAdd2', 'tvAdd3', 'tvAdd4', 'lines', 'bundle', 'rep', 'pfBase', 'splitTotal', 'splitPf', 'cctv', 'phAdd', 'phN', 'optLte', 'optCare', 'optPkg', 'safe', 'skyTotal', 'ap2', 'amp', 'tel', 'telIl', 'telIn', 'telAi', 'wifi7', 'lgPlan'];
   function snapCarrier(){ var o = {}; KEEP.forEach(function(k){ o[k] = k === 'lines' ? S.lines.map(function(l){ return JSON.parse(JSON.stringify(l)); }) : S[k]; }); return o; }
   function switchCarrier(v){
     MEMO[S.carrier] = snapCarrier();
@@ -2487,6 +2493,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
     if (!RULES.lgPlan.some(function(p){ return p[0] === S.lgPlan; })) S.lgPlan = 'basic';
     if (S.carrier === 'lg') S.wifi7 = S.lgPlan === 'care' && !!wifi7Of(S);                    /* LG : 프리미엄안심보상 = WiFi 7 */
     else if (S.wifi7 && !wifi7On(S)) S.wifi7 = false;                                        /* WiFi 7 (7D) 이 없는 상품 · WiFi 미포함 */
+    if (!ap2On(S)) S.ap2 = '';                                                                /* WiFi 추가 : 기본 WiFi 없음 · SK 기본이 WiFi 7 아님 */
     if (!BUNDLES[S.carrier].some(function(x){ return x[0] === S.bundle; })) S.bundle = 'none';
     if (noPhone(S.carrier)) S.lines = [];
     if (S.carrier === 'soho'){ var rr = row(S), pp = rr ? sohoParts(rr) : []; if (pp.indexOf('CCTV') < 0) S.cctv = 1; if (pp.indexOf('전화') < 0) S.phAdd = ''; }
@@ -2622,6 +2629,13 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
       chips('wifi', wo, S.wifi7 && W7o ? 7 : (S.wifi || !gap ? 1 : 0));
       note('wifi', [gap ? '' : NAMES[S.carrier] + ' ' + S.speed + ' 상품은 WiFi 무료 제공 (월요금에 포함)', W7o ? '<b>' + W7o.name + '</b> : WiFi 포함 요금 대비 월 +' + won(W7o.add) : ''].filter(Boolean).join(' · '));
     } else { chips('wifi', []); note('wifi', ''); }                                       /* WiFi 칸 없는 상품 : 지난 버튼 비움 */
+
+    /* WiFi 추가 (복수AP) */
+    var A2o = ap2Of(S); show('ap2', !!A2o);
+    if (A2o){ var no7 = A2o.need7 && !wifi7On(S), a2 = [{ v: '', t: '추가 안 함' }, { v: 'n', t: A2o.n[0], s: '+' + won(A2o.n[1]) }];
+      if (A2o.w7) a2.push({ v: 'w7', t: A2o.w7[0], s: '+' + won(A2o.w7[1]), disabled: no7, why: '기본 WiFi가 WiFi 7일 때만 추가할 수 있어요' });
+      chips('ap2', a2, S.ap2 || '');
+      note('ap2', 'WiFi를 1대 더 설치할 때 (복수AP · 모두 2대)' + (no7 ? ' · <b>WiFi 7 추가는 기본 WiFi가 WiFi 7일 때만</b> 가능' : S.carrier === 'lg' && !wifi7On(S) ? ' · WiFi 7은 <b>프리미엄안심보상</b>을 골라야 이용 가능' : '')); }
 
     var so = stbOpts(S), ta = tvAddOpts(S);
     show('tvopt', isTvRow(S, r));
@@ -2814,7 +2828,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
     }
     c.items.forEach(function(it){
       if (it.kind === 'base' || it.label === '셋탑 변경' || /^TV 추가/.test(it.label) || (W7 && !W7.lg && it.label === W7.name)) return;
-      (it.kind === 'disc' || it.amt < 0 ? dis : /^인터넷 요금제/.test(it.label) ? net : etc).push(R(it.label, it.sub, it.amt));
+      (it.kind === 'disc' || it.amt < 0 ? dis : /^(인터넷 요금제|WiFi 추가)/.test(it.label) ? net : etc).push(R(it.label, it.sub, it.amt));
     });
     var sum = function(a){ return a.reduce(function(x, y){ return x + y.a; }, 0); }, up = net.concat(tv, add, etc), out = [];
     if (Math.round(sum(up) + sum(dis)) !== Math.round(c.wired)) return null;
@@ -3437,6 +3451,7 @@ html.cxf-lock,html.cxf-lock body{overflow:hidden}
       else if (f === 'speed'){ if (S.carrier === 'lg' && (mbps(v) <= 100) !== (mbps(S.speed) <= 100)) S.tvAdd = 0; S.tvAdd2 = 0; S.tvAdd3 = 0; S.tvAdd4 = 0; if (S.carrier === 'sky' && (v === SKY_TV_ONLY) !== (S.speed === SKY_TV_ONLY)) S.tvAdd = 0; S.tvAdd2 = 0; S.tvAdd3 = 0; S.tvAdd4 = 0; S.speed = v; }
       else if (f === 'tv'){ if (S.carrier === 'sky' && /^ALL/.test(v) !== /^ALL/.test(S.tv)) S.tvAdd = 0; S.tvAdd2 = 0; S.tvAdd3 = 0; S.tvAdd4 = 0; S.tv = v; }
       else if (f === 'wifi'){ S.wifi7 = v === '7'; S.wifi = v !== '0'; }
+      else if (f === 'ap2') S.ap2 = v;
       else if (f === 'lgplan'){ S.lgPlan = v; S.wifi7 = v === 'care'; }
       else if (f === 'ttgbase') S.ttgBase = v;
       else if (f === 'ttgrep') S.ttgRep = v;
